@@ -1,3 +1,5 @@
+This repository was created step by step following the instructions provided in this blog: https://hpweb.dev/learning/nextjs
+
 This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
 
 ## Getting Started
