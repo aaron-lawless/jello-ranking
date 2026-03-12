@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
+import Header from "./Header";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -27,7 +28,15 @@ export default function RootLayout({
       <body
         className={`${geistSans.variable} ${geistMono.variable} antialiased`}
       >
-        {children}
+        <div className="flex flex-col min-h-screen bg-gray-50">
+          <Header />
+          <main className="flex-1 w-full max-w-4xl px-6 py-12 mx-auto">
+            {children}
+          </main>
+          <footer className="w-full max-w-4xl px-6 py-8 mx-auto text-sm text-center text-gray-400">
+            Built with Next.js 16, React 19, Prisma & NextAuth.js
+          </footer>
+        </div>
       </body>
     </html>
   );
