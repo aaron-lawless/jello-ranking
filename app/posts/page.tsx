@@ -1,5 +1,6 @@
 import prisma from "@/lib/prisma";
 import type { Metadata } from "next";
+import Link from "next/link";
 
 export const metadata: Metadata = {
   title: "All Posts — Superblog",
@@ -20,9 +21,11 @@ export default async function PostsPage() {
       <div className="space-y-4">
         {posts.map((post) => (
           <div key={post.id} className="p-6 bg-white rounded-lg shadow-md">
-            <h3 className="mb-1 text-xl font-semibold text-gray-800">
-              {post.title}
-            </h3>
+            <Link href={`/posts/${post.id}`}>
+              <h3 className="mb-1 text-xl font-semibold text-teal-600 hover:text-teal-700">
+                {post.title}
+              </h3>
+            </Link>
             <p className="mb-3 text-sm text-gray-500">
               By {post.author?.name} &middot;{" "}
               {new Date(post.createdAt).toLocaleDateString()}
