@@ -1,26 +1,49 @@
 import prisma from "@/lib/prisma";
 import { NextResponse } from "next/server";
 
-export async function GET() {
-  const posts = await prisma.post.findMany({
-    include: { author: true },
-    orderBy: { createdAt: "desc" },
-  });
+export async function GET(request: Request) {
+  const { searchParams } = new URL(request.url);
+  const take = Number(searchParams.get("take")) || undefined;
+  const skip = Number(searchParams.get("skip")) || undefined;
 
-  return NextResponse.json(posts);
+  const [posts, total] = await Promise.all([
+    prisma.post.findMany({
+      include: { author: true },
+      orderBy: { createdAt: "desc" },
+      ...(take && { take }),
+      ...(skip && { skip }),
+    }),
+    prisma.post.count(),
+  ]);
+
+  return NextResponse.json({ posts, total });
 }
 
 export async function POST(request: Request) {
-  const body = await request.json();
+  try {
+    const body = await request.json();
 
-  const post = await prisma.post.create({
-    data: {
-      title: body.title,
-      content: body.content,
-      authorId: body.authorId,
-    },
-    include: { author: true },
-  });
+    if (!body.title || !body.content) {
+      return NextResponse.json(
+        { error: "Title and content are required" },
+        { status: 400 },
+      );
+    }
 
-  return NextResponse.json(post, { status: 201 });
+    const post = await prisma.post.create({
+      data: {
+        title: body.title,
+        content: body.content,
+        authorId: body.authorId,
+      },
+      include: { author: true },
+    });
+
+    return NextResponse.json(post, { status: 201 });
+  } catch (error) {
+    return NextResponse.json(
+      { error: "Failed to create post" },
+      { status: 500 },
+    );
+  }
 }
