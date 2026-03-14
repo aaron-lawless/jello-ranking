@@ -1,5 +1,37 @@
 import { auth } from "@/auth";
 import prisma from "@/lib/prisma";
+import Link from "next/link";
+
+export const metadata = {
+  title:
+    "Superblog — Fullstack Next.js 16 CRUD App with React 19, Prisma & Postgres",
+  description:
+    "A fullstack blog application built with Next.js 16, React 19, Prisma ORM, PostgreSQL, NextAuth.js, Server Actions, and TypeScript. Register, sign in, create and delete posts.",
+};
+
+const REPO_URL =
+  "https://github.com/HPWebdeveloper/Fullstack-Nextjs-React-Prisma-Postgres";
+const TUTORIAL_URL = "https://hpweb.dev/learning/nextjs";
+
+const steps = [
+  { step: 1, title: "Project Setup & App Router", slug: "project-setup-app-router" },
+  { step: 2, title: "File-Based Routing", slug: "file-based-routing-pages" },
+  { step: 3, title: "Layouts & Navigation", slug: "layouts-navigation-client-components" },
+  { step: 4, title: "Prisma ORM Setup", slug: "prisma-orm-database-setup" },
+  { step: 5, title: "Schema Design & Migrations", slug: "schema-design-models-migrations" },
+  { step: 6, title: "Seeding Test Data", slug: "seeding-test-data" },
+  { step: 7, title: "Prisma Client Singleton", slug: "prisma-client-singleton" },
+  { step: 8, title: "Rendering Posts", slug: "rendering-posts-from-database" },
+  { step: 9, title: "Advanced Prisma Queries", slug: "advanced-prisma-queries" },
+  { step: 10, title: "Dynamic Routes", slug: "dynamic-routes" },
+  { step: 11, title: "API Route Handlers", slug: "api-route-handlers" },
+  { step: 12, title: "Client Components & Pagination", slug: "client-components-pagination" },
+  { step: 13, title: "Authentication Setup", slug: "authentication-nextauth-setup" },
+  { step: 14, title: "Login & Register Forms", slug: "login-register-forms" },
+  { step: 15, title: "Session & Middleware", slug: "session-protected-routes-middleware" },
+  { step: 16, title: "Creating Posts (Server Actions)", slug: "creating-posts-server-actions" },
+  { step: 17, title: "Deleting Posts", slug: "deleting-posts" },
+];
 
 export default async function Home() {
   const session = await auth();
@@ -8,16 +40,45 @@ export default async function Home() {
 
   return (
     <>
-      <h2 className="mb-4 text-4xl font-bold text-gray-900">
+      {/* Hero */}
+      <h1 className="mb-2 text-4xl font-bold text-gray-900">
         {session
           ? `Welcome back, ${session.user?.name || session.user?.email}!`
           : "Welcome to Superblog"}
-      </h2>
-      <p className="mb-8 text-lg text-gray-600">
-        A full-stack blog application built with Next.js, Prisma, and
-        NextAuth.js.
+      </h1>
+      <p className="mb-4 text-lg text-gray-600">
+        A fullstack blog application built with Next.js 16, React 19, Prisma
+        ORM, PostgreSQL, and NextAuth.js — with TypeScript, Tailwind CSS, Server
+        Actions, and JWT authentication.
       </p>
 
+      {/* Quick actions */}
+      {session ? (
+        <p className="mb-8 text-sm text-gray-500">
+          You are signed in as <strong>{session.user?.email}</strong>. You can{" "}
+          <Link href="/posts/new" className="text-teal-600 hover:underline">
+            create a new post
+          </Link>{" "}
+          or{" "}
+          <Link href="/posts" className="text-teal-600 hover:underline">
+            browse all posts
+          </Link>
+          .
+        </p>
+      ) : (
+        <p className="mb-8 text-sm text-gray-500">
+          <Link href="/register" className="text-teal-600 hover:underline">
+            Create an account
+          </Link>{" "}
+          or{" "}
+          <Link href="/login" className="text-teal-600 hover:underline">
+            sign in
+          </Link>{" "}
+          to create and manage blog posts.
+        </p>
+      )}
+
+      {/* Stats */}
       <div className="flex gap-4 mb-8">
         <div className="px-6 py-4 text-center rounded-lg bg-blue-50">
           <p className="text-3xl font-bold text-blue-600">{postCount}</p>
@@ -29,25 +90,160 @@ export default async function Home() {
         </div>
       </div>
 
-      <div className="grid gap-6 md:grid-cols-2">
+      {/* Features */}
+      <div className="grid gap-6 mb-12 md:grid-cols-2">
         <div className="p-6 bg-white rounded-lg shadow-md">
           <h3 className="mb-2 text-lg font-semibold text-gray-800">
-            📝 Blog Posts
+            Blog Posts
           </h3>
           <p className="text-gray-600">
-            Create, read, and delete blog posts with a real database.
+            Create, read, and delete blog posts stored in a PostgreSQL database
+            via Prisma ORM.
           </p>
         </div>
-
         <div className="p-6 bg-white rounded-lg shadow-md">
           <h3 className="mb-2 text-lg font-semibold text-gray-800">
-            🔐 Authentication
+            Authentication
           </h3>
           <p className="text-gray-600">
-            {session
-              ? `Signed in as ${session.user?.email}`
-              : "Sign in to create and manage posts."}
+            Register and sign in with NextAuth.js v5. Passwords are hashed with
+            bcrypt. Sessions use JWT.
           </p>
+        </div>
+        <div className="p-6 bg-white rounded-lg shadow-md">
+          <h3 className="mb-2 text-lg font-semibold text-gray-800">
+            Server Actions
+          </h3>
+          <p className="text-gray-600">
+            Create and delete posts using Server Actions — no API routes needed
+            for mutations.
+          </p>
+        </div>
+        <div className="p-6 bg-white rounded-lg shadow-md">
+          <h3 className="mb-2 text-lg font-semibold text-gray-800">
+            Route Protection
+          </h3>
+          <p className="text-gray-600">
+            Middleware protects authenticated routes. Only post owners can delete
+            their own posts.
+          </p>
+        </div>
+      </div>
+
+      {/* Tech stack */}
+      <div className="mb-12">
+        <h2 className="mb-4 text-2xl font-bold text-gray-900">
+          Technology Stack
+        </h2>
+        <div className="grid gap-4 text-sm text-gray-600 sm:grid-cols-2 lg:grid-cols-3">
+          <ul className="space-y-1">
+            <li>
+              <strong>Next.js 16</strong> — App Router, Server Components
+            </li>
+            <li>
+              <strong>React 19</strong> — Server & Client Components
+            </li>
+            <li>
+              <strong>TypeScript</strong> — static type safety
+            </li>
+          </ul>
+          <ul className="space-y-1">
+            <li>
+              <strong>Prisma ORM</strong> — type-safe database access
+            </li>
+            <li>
+              <strong>PostgreSQL</strong> — relational database
+            </li>
+            <li>
+              <strong>Prisma Accelerate</strong> — connection pooling
+            </li>
+          </ul>
+          <ul className="space-y-1">
+            <li>
+              <strong>NextAuth.js v5</strong> — authentication
+            </li>
+            <li>
+              <strong>Tailwind CSS</strong> — utility-first styling
+            </li>
+            <li>
+              <strong>Vercel</strong> — deployment
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      {/* How it was built */}
+      <div className="mb-12">
+        <h2 className="mb-4 text-2xl font-bold text-gray-900">
+          How This App Was Built
+        </h2>
+        <p className="mb-4 text-sm text-gray-600">
+          This application was created following a{" "}
+          <a
+            href={TUTORIAL_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="text-teal-600 hover:underline"
+          >
+            17-step tutorial series
+          </a>
+          . Each step builds on the previous one — from an empty Next.js project
+          to a fully deployed CRUD application with authentication.
+        </p>
+        <p className="mb-6 text-sm text-gray-600">
+          <a
+            href={REPO_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="text-teal-600 hover:underline"
+          >
+            View the source code on GitHub
+          </a>{" "}
+          — each step has its own branch.
+        </p>
+
+        <div className="overflow-x-auto">
+          <table className="w-full text-sm text-left text-gray-600 border border-gray-200 rounded">
+            <thead className="bg-gray-50">
+              <tr>
+                <th className="px-3 py-2 font-semibold text-gray-700">Step</th>
+                <th className="px-3 py-2 font-semibold text-gray-700">
+                  Topic
+                </th>
+                <th className="px-3 py-2 font-semibold text-gray-700">
+                  Links
+                </th>
+              </tr>
+            </thead>
+            <tbody>
+              {steps.map((s) => (
+                <tr key={s.step} className="border-t border-gray-100">
+                  <td className="px-3 py-2 font-mono text-xs text-gray-400">
+                    {String(s.step).padStart(2, "0")}
+                  </td>
+                  <td className="px-3 py-2">{s.title}</td>
+                  <td className="px-3 py-2 space-x-3">
+                    <a
+                      href={`${TUTORIAL_URL}/${s.slug}`}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="text-teal-600 hover:underline"
+                    >
+                      Tutorial
+                    </a>
+                    <a
+                      href={`${REPO_URL}/tree/step${s.step}`}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="text-teal-600 hover:underline"
+                    >
+                      Branch
+                    </a>
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
         </div>
       </div>
     </>

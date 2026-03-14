@@ -1,38 +1,92 @@
-This repository was created step by step following the instructions provided in this blog: https://hpweb.dev/learning/nextjs
+# Superblog — Fullstack Next.js CRUD Application
 
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+A fullstack blog application built with **Next.js 16**, **React 19**, **Prisma ORM**, **PostgreSQL**, and **NextAuth.js**. Users can register, sign in, create posts, and delete their own posts — all with server-side rendering, Server Actions, and JWT authentication.
+
+**Live tutorial:** [hpweb.dev/learning/nextjs](https://hpweb.dev/learning/nextjs)
+
+## Technologies
+
+| Category | Stack |
+|----------|-------|
+| **Framework** | Next.js 16 (App Router), React 19 |
+| **Language** | TypeScript |
+| **Database** | PostgreSQL (Prisma Postgres) |
+| **ORM** | Prisma (with Prisma Accelerate) |
+| **Authentication** | NextAuth.js v5 (Auth.js), Credentials Provider, bcrypt, JWT |
+| **Styling** | Tailwind CSS |
+| **Deployment** | Vercel |
+| **Dev Server** | Turbopack |
 
 ## Getting Started
 
-First, run the development server:
-
 ```bash
-npm run dev
-# or
-yarn dev
-# or
+# Install dependencies
+pnpm install
+
+# Set up environment variables
+cp .env.example .env
+# Fill in DATABASE_URL, AUTH_SECRET, etc.
+
+# Generate Prisma client
+npx prisma generate
+
+# Run database migrations
+npx prisma migrate dev
+
+# Seed the database
+npx prisma db seed
+
+# Start the development server
 pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000) in your browser.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Tutorial Steps & Branches
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+This project was built step-by-step following the [Next.js 16 Tutorial Series](https://hpweb.dev/learning/nextjs). Each step has its own Git branch:
 
-## Learn More
+| Step | Topic | Tutorial | Branch |
+|------|-------|----------|--------|
+| 1 | Project Setup & App Router | [Read](https://hpweb.dev/learning/nextjs/project-setup-app-router) | [`step1`](https://github.com/HPWebdeveloper/Fullstack-Nextjs-React-Prisma-Postgres/tree/step1) |
+| 2 | File-Based Routing | [Read](https://hpweb.dev/learning/nextjs/file-based-routing-pages) | [`step2`](https://github.com/HPWebdeveloper/Fullstack-Nextjs-React-Prisma-Postgres/tree/step2) |
+| 3 | Layouts & Navigation | [Read](https://hpweb.dev/learning/nextjs/layouts-navigation-client-components) | [`step3`](https://github.com/HPWebdeveloper/Fullstack-Nextjs-React-Prisma-Postgres/tree/step3) |
+| 4 | Prisma ORM Setup | [Read](https://hpweb.dev/learning/nextjs/prisma-orm-database-setup) | [`step4`](https://github.com/HPWebdeveloper/Fullstack-Nextjs-React-Prisma-Postgres/tree/step4) |
+| 5 | Schema Design & Migrations | [Read](https://hpweb.dev/learning/nextjs/schema-design-models-migrations) | [`step5`](https://github.com/HPWebdeveloper/Fullstack-Nextjs-React-Prisma-Postgres/tree/step5) |
+| 6 | Seeding Test Data | [Read](https://hpweb.dev/learning/nextjs/seeding-test-data) | [`step6`](https://github.com/HPWebdeveloper/Fullstack-Nextjs-React-Prisma-Postgres/tree/step6) |
+| 7 | Prisma Client Singleton | [Read](https://hpweb.dev/learning/nextjs/prisma-client-singleton) | [`step7`](https://github.com/HPWebdeveloper/Fullstack-Nextjs-React-Prisma-Postgres/tree/step7) |
+| 8 | Rendering Posts from Database | [Read](https://hpweb.dev/learning/nextjs/rendering-posts-from-database) | [`step8`](https://github.com/HPWebdeveloper/Fullstack-Nextjs-React-Prisma-Postgres/tree/step8) |
+| 9 | Advanced Prisma Queries | [Read](https://hpweb.dev/learning/nextjs/advanced-prisma-queries) | [`step9`](https://github.com/HPWebdeveloper/Fullstack-Nextjs-React-Prisma-Postgres/tree/step9) |
+| 10 | Dynamic Routes | [Read](https://hpweb.dev/learning/nextjs/dynamic-routes) | [`step10`](https://github.com/HPWebdeveloper/Fullstack-Nextjs-React-Prisma-Postgres/tree/step10) |
+| 11 | API Route Handlers | [Read](https://hpweb.dev/learning/nextjs/api-route-handlers) | [`step11`](https://github.com/HPWebdeveloper/Fullstack-Nextjs-React-Prisma-Postgres/tree/step11) |
+| 12 | Client Components & Pagination | [Read](https://hpweb.dev/learning/nextjs/client-components-pagination) | [`step12`](https://github.com/HPWebdeveloper/Fullstack-Nextjs-React-Prisma-Postgres/tree/step12) |
+| 13 | Authentication with NextAuth.js | [Read](https://hpweb.dev/learning/nextjs/authentication-nextauth-setup) | [`step13`](https://github.com/HPWebdeveloper/Fullstack-Nextjs-React-Prisma-Postgres/tree/step13) |
+| 14 | Login & Register Forms | [Read](https://hpweb.dev/learning/nextjs/login-register-forms) | [`step14`](https://github.com/HPWebdeveloper/Fullstack-Nextjs-React-Prisma-Postgres/tree/step14) |
+| 15 | Session & Route Protection | [Read](https://hpweb.dev/learning/nextjs/session-protected-routes-middleware) | [`step15`](https://github.com/HPWebdeveloper/Fullstack-Nextjs-React-Prisma-Postgres/tree/step15) |
+| 16 | Creating Posts (Server Actions) | [Read](https://hpweb.dev/learning/nextjs/creating-posts-server-actions) | [`step16`](https://github.com/HPWebdeveloper/Fullstack-Nextjs-React-Prisma-Postgres/tree/step16) |
+| 17 | Deleting Posts | [Read](https://hpweb.dev/learning/nextjs/deleting-posts) | [`step17`](https://github.com/HPWebdeveloper/Fullstack-Nextjs-React-Prisma-Postgres/tree/step17) |
 
-To learn more about Next.js, take a look at the following resources:
+## Environment Variables
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+Copy `.env.example` to `.env` and fill in the values:
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+```
+DATABASE_URL=         # Prisma Postgres direct connection URL
+ACCELERATE_URL=       # Prisma Accelerate URL (runtime queries)
+AUTH_SECRET=          # NextAuth secret (openssl rand -base64 32)
+NEXTAUTH_URL=         # App URL (http://localhost:3000 for dev)
+```
 
-## Deploy on Vercel
+## Useful Commands
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+```bash
+npx prisma studio          # Open Prisma Studio (database GUI)
+npx prisma migrate dev     # Run pending migrations
+npx prisma db seed         # Seed the database
+npx prisma generate        # Regenerate Prisma Client
+pnpm dev                   # Start dev server with Turbopack
+```
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## License
+
+MIT
