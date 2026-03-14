@@ -1,19 +1,23 @@
+import { auth } from "@/auth";
 import prisma from "@/lib/prisma";
 
 export default async function Home() {
+  const session = await auth();
   const postCount = await prisma.post.count();
   const userCount = await prisma.user.count();
+
   return (
     <>
       <h2 className="mb-4 text-4xl font-bold text-gray-900">
-        Welcome to Superblog
+        {session
+          ? `Welcome back, ${session.user?.name || session.user?.email}!`
+          : "Welcome to Superblog"}
       </h2>
       <p className="mb-8 text-lg text-gray-600">
         A full-stack blog application built with Next.js, Prisma, and
-        NextAuth.js. We are building this step by step.
+        NextAuth.js.
       </p>
 
-      {/* Live database stats */}
       <div className="flex gap-4 mb-8">
         <div className="px-6 py-4 text-center rounded-lg bg-blue-50">
           <p className="text-3xl font-bold text-blue-600">{postCount}</p>
@@ -31,8 +35,7 @@ export default async function Home() {
             📝 Blog Posts
           </h3>
           <p className="text-gray-600">
-            Create, read, and delete blog posts. Coming once we connect to the
-            database.
+            Create, read, and delete blog posts with a real database.
           </p>
         </div>
 
@@ -41,8 +44,9 @@ export default async function Home() {
             🔐 Authentication
           </h3>
           <p className="text-gray-600">
-            User registration and login with NextAuth.js. Coming in a later
-            step.
+            {session
+              ? `Signed in as ${session.user?.email}`
+              : "Sign in to create and manage posts."}
           </p>
         </div>
       </div>
