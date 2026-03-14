@@ -67,6 +67,11 @@ const steps = [
     slug: "creating-posts-server-actions",
   },
   { step: 17, title: "Deleting Posts", slug: "deleting-posts" },
+  {
+    step: 18,
+    title: "Deploy to Vercel",
+    slug: "deploy-vercel-prisma-postgres",
+  },
 ];
 
 export default async function Home() {
@@ -108,7 +113,7 @@ export default async function Home() {
           rel="noopener noreferrer"
           className="font-semibold text-teal-600 underline hover:text-teal-800"
         >
-          Follow the 17-step tutorial series
+          Follow the 18-step tutorial series
         </a>
       </p>
 
@@ -246,7 +251,7 @@ export default async function Home() {
             rel="noopener noreferrer"
             className="text-teal-600 hover:underline"
           >
-            17-step tutorial series
+            18-step tutorial series
           </a>
           . Each step builds on the previous one — from an empty Next.js project
           to a fully deployed CRUD application with authentication.

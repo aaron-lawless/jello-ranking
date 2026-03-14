@@ -65,6 +65,7 @@ This project was built step-by-step following the [Next.js 16 Tutorial Series](h
 | 15 | Session & Route Protection | [Read](https://hpweb.dev/learning/nextjs/session-protected-routes-middleware) | [`step15`](https://github.com/HPWebdeveloper/Fullstack-Nextjs-React-Prisma-Postgres/tree/step15) |
 | 16 | Creating Posts (Server Actions) | [Read](https://hpweb.dev/learning/nextjs/creating-posts-server-actions) | [`step16`](https://github.com/HPWebdeveloper/Fullstack-Nextjs-React-Prisma-Postgres/tree/step16) |
 | 17 | Deleting Posts | [Read](https://hpweb.dev/learning/nextjs/deleting-posts) | [`step17`](https://github.com/HPWebdeveloper/Fullstack-Nextjs-React-Prisma-Postgres/tree/step17) |
+| 18 | Deploy to Vercel | [Read](https://hpweb.dev/learning/nextjs/deploy-vercel-prisma-postgres) | [`step18`](https://github.com/HPWebdeveloper/Fullstack-Nextjs-React-Prisma-Postgres/tree/step18) |
 
 ## Environment Variables
 
