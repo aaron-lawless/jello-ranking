@@ -14,22 +14,58 @@ const REPO_URL =
 const TUTORIAL_URL = "https://hpweb.dev/learning/nextjs";
 
 const steps = [
-  { step: 1, title: "Project Setup & App Router", slug: "project-setup-app-router" },
+  {
+    step: 1,
+    title: "Project Setup & App Router",
+    slug: "project-setup-app-router",
+  },
   { step: 2, title: "File-Based Routing", slug: "file-based-routing-pages" },
-  { step: 3, title: "Layouts & Navigation", slug: "layouts-navigation-client-components" },
+  {
+    step: 3,
+    title: "Layouts & Navigation",
+    slug: "layouts-navigation-client-components",
+  },
   { step: 4, title: "Prisma ORM Setup", slug: "prisma-orm-database-setup" },
-  { step: 5, title: "Schema Design & Migrations", slug: "schema-design-models-migrations" },
+  {
+    step: 5,
+    title: "Schema Design & Migrations",
+    slug: "schema-design-models-migrations",
+  },
   { step: 6, title: "Seeding Test Data", slug: "seeding-test-data" },
-  { step: 7, title: "Prisma Client Singleton", slug: "prisma-client-singleton" },
+  {
+    step: 7,
+    title: "Prisma Client Singleton",
+    slug: "prisma-client-singleton",
+  },
   { step: 8, title: "Rendering Posts", slug: "rendering-posts-from-database" },
-  { step: 9, title: "Advanced Prisma Queries", slug: "advanced-prisma-queries" },
+  {
+    step: 9,
+    title: "Advanced Prisma Queries",
+    slug: "advanced-prisma-queries",
+  },
   { step: 10, title: "Dynamic Routes", slug: "dynamic-routes" },
   { step: 11, title: "API Route Handlers", slug: "api-route-handlers" },
-  { step: 12, title: "Client Components & Pagination", slug: "client-components-pagination" },
-  { step: 13, title: "Authentication Setup", slug: "authentication-nextauth-setup" },
+  {
+    step: 12,
+    title: "Client Components & Pagination",
+    slug: "client-components-pagination",
+  },
+  {
+    step: 13,
+    title: "Authentication Setup",
+    slug: "authentication-nextauth-setup",
+  },
   { step: 14, title: "Login & Register Forms", slug: "login-register-forms" },
-  { step: 15, title: "Session & Middleware", slug: "session-protected-routes-middleware" },
-  { step: 16, title: "Creating Posts (Server Actions)", slug: "creating-posts-server-actions" },
+  {
+    step: 15,
+    title: "Session & Middleware",
+    slug: "session-protected-routes-middleware",
+  },
+  {
+    step: 16,
+    title: "Creating Posts (Server Actions)",
+    slug: "creating-posts-server-actions",
+  },
   { step: 17, title: "Deleting Posts", slug: "deleting-posts" },
 ];
 
@@ -64,7 +100,7 @@ export default async function Home() {
         ORM, PostgreSQL, and NextAuth.js — with TypeScript, Tailwind CSS, Server
         Actions, and JWT authentication.
       </p>
-      <p className="mb-4 inline-block rounded-md bg-teal-50 px-4 py-2 text-sm text-teal-800 border border-teal-200">
+      <p className="inline-block px-4 py-2 mb-4 text-sm text-teal-800 border border-teal-200 rounded-md bg-teal-50">
         Want to build this app from scratch?{" "}
         <a
           href={TUTORIAL_URL}
@@ -98,7 +134,8 @@ export default async function Home() {
           <Link href="/login" className="text-teal-600 hover:underline">
             sign in
           </Link>{" "}
-          to create and manage blog posts.
+          to create and manage blog posts and do experiment with a NextJs
+          fullstack app!
         </p>
       )}
 
@@ -148,8 +185,8 @@ export default async function Home() {
             Route Protection
           </h3>
           <p className="text-gray-600">
-            Middleware protects authenticated routes. Only post owners can delete
-            their own posts.
+            Middleware protects authenticated routes. Only post owners can
+            delete their own posts.
           </p>
         </div>
       </div>
@@ -231,12 +268,8 @@ export default async function Home() {
             <thead className="bg-gray-50">
               <tr>
                 <th className="px-3 py-2 font-semibold text-gray-700">Step</th>
-                <th className="px-3 py-2 font-semibold text-gray-700">
-                  Topic
-                </th>
-                <th className="px-3 py-2 font-semibold text-gray-700">
-                  Links
-                </th>
+                <th className="px-3 py-2 font-semibold text-gray-700">Topic</th>
+                <th className="px-3 py-2 font-semibold text-gray-700">Links</th>
               </tr>
             </thead>
             <tbody>
