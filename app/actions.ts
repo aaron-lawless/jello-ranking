@@ -37,3 +37,30 @@ export async function createPost(formData: FormData) {
 
   redirect(`/posts/${post.id}`);
 }
+export async function deletePost(postId: number) {
+  const session = await auth();
+
+  if (!session?.user?.email) {
+    throw new Error("You must be signed in to delete a post");
+  }
+
+  // Find the post and verify ownership
+  const post = await prisma.post.findUnique({
+    where: { id: postId },
+    include: { author: true },
+  });
+
+  if (!post) {
+    throw new Error("Post not found");
+  }
+
+  if (post.author?.email !== session.user.email) {
+    throw new Error("You can only delete your own posts");
+  }
+
+  await prisma.post.delete({
+    where: { id: postId },
+  });
+
+  redirect("/posts");
+}

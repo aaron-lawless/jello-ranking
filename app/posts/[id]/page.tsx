@@ -1,7 +1,9 @@
+import { auth } from "@/auth";
 import prisma from "@/lib/prisma";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import DeleteButton from "./DeleteButton";
 
 type Props = {
   params: Promise<{ id: string }>;
@@ -20,6 +22,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
 export default async function PostPage({ params }: Props) {
   const { id } = await params;
+  const session = await auth();
 
   const post = await prisma.post.findUnique({
     where: { id: Number(id) },
@@ -29,6 +32,8 @@ export default async function PostPage({ params }: Props) {
   if (!post) {
     notFound();
   }
+
+  const isAuthor = session?.user?.email === post.author?.email;
 
   return (
     <>
@@ -40,7 +45,10 @@ export default async function PostPage({ params }: Props) {
       </Link>
 
       <article className="p-8 bg-white rounded-lg shadow-md">
-        <h2 className="mb-2 text-3xl font-bold text-gray-900">{post.title}</h2>
+        <div className="flex items-start justify-between mb-2">
+          <h2 className="text-3xl font-bold text-gray-900">{post.title}</h2>
+          {isAuthor && <DeleteButton postId={post.id} />}
+        </div>
         <p className="mb-6 text-sm text-gray-500">
           By {post.author?.name ?? "Unknown"} &middot;{" "}
           {new Date(post.createdAt).toLocaleDateString()}
