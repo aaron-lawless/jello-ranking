@@ -4,18 +4,20 @@ A fullstack blog application built with **Next.js 16**, **React 19**, **Prisma O
 
 **Live tutorial:** [hpweb.dev/learning/nextjs](https://hpweb.dev/learning/nextjs)
 
+**Live Deployed App** [fullstack-nextjs-react-prisma-postg](https://fullstack-nextjs-react-prisma-postg.vercel.app/)
+
 ## Technologies
 
-| Category | Stack |
-|----------|-------|
-| **Framework** | Next.js 16 (App Router), React 19 |
-| **Language** | TypeScript |
-| **Database** | PostgreSQL (Prisma Postgres) |
-| **ORM** | Prisma (with Prisma Accelerate) |
+| Category           | Stack                                                       |
+| ------------------ | ----------------------------------------------------------- |
+| **Framework**      | Next.js 16 (App Router), React 19                           |
+| **Language**       | TypeScript                                                  |
+| **Database**       | PostgreSQL (Prisma Postgres)                                |
+| **ORM**            | Prisma (with Prisma Accelerate)                             |
 | **Authentication** | NextAuth.js v5 (Auth.js), Credentials Provider, bcrypt, JWT |
-| **Styling** | Tailwind CSS |
-| **Deployment** | Vercel |
-| **Dev Server** | Turbopack |
+| **Styling**        | Tailwind CSS                                                |
+| **Deployment**     | Vercel                                                      |
+| **Dev Server**     | Turbopack                                                   |
 
 ## Getting Started
 
@@ -46,26 +48,26 @@ Open [http://localhost:3000](http://localhost:3000) in your browser.
 
 This project was built step-by-step following the [Next.js 16 Tutorial Series](https://hpweb.dev/learning/nextjs). Each step has its own Git branch:
 
-| Step | Topic | Tutorial | Branch |
-|------|-------|----------|--------|
-| 1 | Project Setup & App Router | [Read](https://hpweb.dev/learning/nextjs/project-setup-app-router) | [`step1`](https://github.com/HPWebdeveloper/Fullstack-Nextjs-React-Prisma-Postgres/tree/step1) |
-| 2 | File-Based Routing | [Read](https://hpweb.dev/learning/nextjs/file-based-routing-pages) | [`step2`](https://github.com/HPWebdeveloper/Fullstack-Nextjs-React-Prisma-Postgres/tree/step2) |
-| 3 | Layouts & Navigation | [Read](https://hpweb.dev/learning/nextjs/layouts-navigation-client-components) | [`step3`](https://github.com/HPWebdeveloper/Fullstack-Nextjs-React-Prisma-Postgres/tree/step3) |
-| 4 | Prisma ORM Setup | [Read](https://hpweb.dev/learning/nextjs/prisma-orm-database-setup) | [`step4`](https://github.com/HPWebdeveloper/Fullstack-Nextjs-React-Prisma-Postgres/tree/step4) |
-| 5 | Schema Design & Migrations | [Read](https://hpweb.dev/learning/nextjs/schema-design-models-migrations) | [`step5`](https://github.com/HPWebdeveloper/Fullstack-Nextjs-React-Prisma-Postgres/tree/step5) |
-| 6 | Seeding Test Data | [Read](https://hpweb.dev/learning/nextjs/seeding-test-data) | [`step6`](https://github.com/HPWebdeveloper/Fullstack-Nextjs-React-Prisma-Postgres/tree/step6) |
-| 7 | Prisma Client Singleton | [Read](https://hpweb.dev/learning/nextjs/prisma-client-singleton) | [`step7`](https://github.com/HPWebdeveloper/Fullstack-Nextjs-React-Prisma-Postgres/tree/step7) |
-| 8 | Rendering Posts from Database | [Read](https://hpweb.dev/learning/nextjs/rendering-posts-from-database) | [`step8`](https://github.com/HPWebdeveloper/Fullstack-Nextjs-React-Prisma-Postgres/tree/step8) |
-| 9 | Advanced Prisma Queries | [Read](https://hpweb.dev/learning/nextjs/advanced-prisma-queries) | [`step9`](https://github.com/HPWebdeveloper/Fullstack-Nextjs-React-Prisma-Postgres/tree/step9) |
-| 10 | Dynamic Routes | [Read](https://hpweb.dev/learning/nextjs/dynamic-routes) | [`step10`](https://github.com/HPWebdeveloper/Fullstack-Nextjs-React-Prisma-Postgres/tree/step10) |
-| 11 | API Route Handlers | [Read](https://hpweb.dev/learning/nextjs/api-route-handlers) | [`step11`](https://github.com/HPWebdeveloper/Fullstack-Nextjs-React-Prisma-Postgres/tree/step11) |
-| 12 | Client Components & Pagination | [Read](https://hpweb.dev/learning/nextjs/client-components-pagination) | [`step12`](https://github.com/HPWebdeveloper/Fullstack-Nextjs-React-Prisma-Postgres/tree/step12) |
-| 13 | Authentication with NextAuth.js | [Read](https://hpweb.dev/learning/nextjs/authentication-nextauth-setup) | [`step13`](https://github.com/HPWebdeveloper/Fullstack-Nextjs-React-Prisma-Postgres/tree/step13) |
-| 14 | Login & Register Forms | [Read](https://hpweb.dev/learning/nextjs/login-register-forms) | [`step14`](https://github.com/HPWebdeveloper/Fullstack-Nextjs-React-Prisma-Postgres/tree/step14) |
-| 15 | Session & Route Protection | [Read](https://hpweb.dev/learning/nextjs/session-protected-routes-middleware) | [`step15`](https://github.com/HPWebdeveloper/Fullstack-Nextjs-React-Prisma-Postgres/tree/step15) |
-| 16 | Creating Posts (Server Actions) | [Read](https://hpweb.dev/learning/nextjs/creating-posts-server-actions) | [`step16`](https://github.com/HPWebdeveloper/Fullstack-Nextjs-React-Prisma-Postgres/tree/step16) |
-| 17 | Deleting Posts | [Read](https://hpweb.dev/learning/nextjs/deleting-posts) | [`step17`](https://github.com/HPWebdeveloper/Fullstack-Nextjs-React-Prisma-Postgres/tree/step17) |
-| 18 | Deploy to Vercel | [Read](https://hpweb.dev/learning/nextjs/deploy-vercel-prisma-postgres) | [`step18`](https://github.com/HPWebdeveloper/Fullstack-Nextjs-React-Prisma-Postgres/tree/step18) |
+| Step | Topic                           | Tutorial                                                                       | Branch                                                                                           |
+| ---- | ------------------------------- | ------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------ |
+| 1    | Project Setup & App Router      | [Read](https://hpweb.dev/learning/nextjs/project-setup-app-router)             | [`step1`](https://github.com/HPWebdeveloper/Fullstack-Nextjs-React-Prisma-Postgres/tree/step1)   |
+| 2    | File-Based Routing              | [Read](https://hpweb.dev/learning/nextjs/file-based-routing-pages)             | [`step2`](https://github.com/HPWebdeveloper/Fullstack-Nextjs-React-Prisma-Postgres/tree/step2)   |
+| 3    | Layouts & Navigation            | [Read](https://hpweb.dev/learning/nextjs/layouts-navigation-client-components) | [`step3`](https://github.com/HPWebdeveloper/Fullstack-Nextjs-React-Prisma-Postgres/tree/step3)   |
+| 4    | Prisma ORM Setup                | [Read](https://hpweb.dev/learning/nextjs/prisma-orm-database-setup)            | [`step4`](https://github.com/HPWebdeveloper/Fullstack-Nextjs-React-Prisma-Postgres/tree/step4)   |
+| 5    | Schema Design & Migrations      | [Read](https://hpweb.dev/learning/nextjs/schema-design-models-migrations)      | [`step5`](https://github.com/HPWebdeveloper/Fullstack-Nextjs-React-Prisma-Postgres/tree/step5)   |
+| 6    | Seeding Test Data               | [Read](https://hpweb.dev/learning/nextjs/seeding-test-data)                    | [`step6`](https://github.com/HPWebdeveloper/Fullstack-Nextjs-React-Prisma-Postgres/tree/step6)   |
+| 7    | Prisma Client Singleton         | [Read](https://hpweb.dev/learning/nextjs/prisma-client-singleton)              | [`step7`](https://github.com/HPWebdeveloper/Fullstack-Nextjs-React-Prisma-Postgres/tree/step7)   |
+| 8    | Rendering Posts from Database   | [Read](https://hpweb.dev/learning/nextjs/rendering-posts-from-database)        | [`step8`](https://github.com/HPWebdeveloper/Fullstack-Nextjs-React-Prisma-Postgres/tree/step8)   |
+| 9    | Advanced Prisma Queries         | [Read](https://hpweb.dev/learning/nextjs/advanced-prisma-queries)              | [`step9`](https://github.com/HPWebdeveloper/Fullstack-Nextjs-React-Prisma-Postgres/tree/step9)   |
+| 10   | Dynamic Routes                  | [Read](https://hpweb.dev/learning/nextjs/dynamic-routes)                       | [`step10`](https://github.com/HPWebdeveloper/Fullstack-Nextjs-React-Prisma-Postgres/tree/step10) |
+| 11   | API Route Handlers              | [Read](https://hpweb.dev/learning/nextjs/api-route-handlers)                   | [`step11`](https://github.com/HPWebdeveloper/Fullstack-Nextjs-React-Prisma-Postgres/tree/step11) |
+| 12   | Client Components & Pagination  | [Read](https://hpweb.dev/learning/nextjs/client-components-pagination)         | [`step12`](https://github.com/HPWebdeveloper/Fullstack-Nextjs-React-Prisma-Postgres/tree/step12) |
+| 13   | Authentication with NextAuth.js | [Read](https://hpweb.dev/learning/nextjs/authentication-nextauth-setup)        | [`step13`](https://github.com/HPWebdeveloper/Fullstack-Nextjs-React-Prisma-Postgres/tree/step13) |
+| 14   | Login & Register Forms          | [Read](https://hpweb.dev/learning/nextjs/login-register-forms)                 | [`step14`](https://github.com/HPWebdeveloper/Fullstack-Nextjs-React-Prisma-Postgres/tree/step14) |
+| 15   | Session & Route Protection      | [Read](https://hpweb.dev/learning/nextjs/session-protected-routes-middleware)  | [`step15`](https://github.com/HPWebdeveloper/Fullstack-Nextjs-React-Prisma-Postgres/tree/step15) |
+| 16   | Creating Posts (Server Actions) | [Read](https://hpweb.dev/learning/nextjs/creating-posts-server-actions)        | [`step16`](https://github.com/HPWebdeveloper/Fullstack-Nextjs-React-Prisma-Postgres/tree/step16) |
+| 17   | Deleting Posts                  | [Read](https://hpweb.dev/learning/nextjs/deleting-posts)                       | [`step17`](https://github.com/HPWebdeveloper/Fullstack-Nextjs-React-Prisma-Postgres/tree/step17) |
+| 18   | Deploy to Vercel                | [Read](https://hpweb.dev/learning/nextjs/deploy-vercel-prisma-postgres)        | [`step18`](https://github.com/HPWebdeveloper/Fullstack-Nextjs-React-Prisma-Postgres/tree/step18) |
 
 ## Environment Variables
 
