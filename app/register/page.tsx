@@ -57,7 +57,7 @@ export default function RegisterPage() {
           Create Account
         </h2>
         <p className="mb-6 text-center text-gray-500">
-          Join Superblog and start writing
+          Join NextJs-FullStack-App-Blog-APP and start writing
         </p>
 
         <form onSubmit={handleSubmit} className="space-y-4">

@@ -15,7 +15,7 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Superblog",
+  title: "NextJs-FullStack-App-Blog-APP",
   description: "A full-stack blog built with Next.js, Prisma, and NextAuth.js",
 };
 

@@ -16,7 +16,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   });
 
   return {
-    title: post ? `${post.title} — Superblog` : "Post Not Found",
+    title: post ? `${post.title} — NextJs-FullStack-App-Blog-APP` : "Post Not Found",
   };
 }
 

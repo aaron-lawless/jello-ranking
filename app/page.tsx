@@ -4,7 +4,7 @@ import Link from "next/link";
 
 export const metadata = {
   title:
-    "Superblog — Fullstack Next.js 16 CRUD App with React 19, Prisma & Postgres",
+    "NextJs-FullStack-App-Blog-APP — Fullstack Next.js 16 CRUD App with React 19, Prisma & Postgres",
   description:
     "A fullstack blog application built with Next.js 16, React 19, Prisma ORM, PostgreSQL, NextAuth.js, Server Actions, and TypeScript. Register, sign in, create and delete posts.",
 };
@@ -44,7 +44,7 @@ export default async function Home() {
       <h1 className="mb-2 text-4xl font-bold text-gray-900">
         {session
           ? `Welcome back, ${session.user?.name || session.user?.email}!`
-          : "Welcome to Superblog"}
+          : "Welcome to NextJs-FullStack-App-Blog-APP"}
       </h1>
       <p className="mb-4 text-lg text-gray-600">
         A fullstack blog application built with Next.js 16, React 19, Prisma

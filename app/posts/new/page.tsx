@@ -4,7 +4,7 @@ import type { Metadata } from "next";
 import { redirect } from "next/navigation";
 
 export const metadata: Metadata = {
-  title: "Create New Post — Superblog",
+  title: "Create New Post — NextJs-FullStack-App-Blog-APP",
   description: "Write and publish a new blog post",
 };
 

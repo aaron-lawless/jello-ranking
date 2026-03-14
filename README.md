@@ -1,4 +1,4 @@
-# Superblog — Fullstack Next.js CRUD Application
+# NextJs-FullStack-App-Blog-APP — Fullstack Next.js CRUD Application
 
 A fullstack blog application built with **Next.js 16**, **React 19**, **Prisma ORM**, **PostgreSQL**, and **NextAuth.js**. Users can register, sign in, create posts, and delete their own posts — all with server-side rendering, Server Actions, and JWT authentication.
 
