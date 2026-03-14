@@ -4,7 +4,7 @@ import Link from "next/link";
 
 export const metadata = {
   title:
-    "NextJs-FullStack-App-Blog-APP — Fullstack Next.js 16 CRUD App with React 19, Prisma & Postgres",
+    "NextJs-FullStack-App-Blog — Fullstack Next.js 16 CRUD App with React 19, Prisma & Postgres",
   description:
     "A fullstack blog application built with Next.js 16, React 19, Prisma ORM, PostgreSQL, NextAuth.js, Server Actions, and TypeScript. Register, sign in, create and delete posts.",
 };
