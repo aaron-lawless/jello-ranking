@@ -1,5 +1,6 @@
 "use client";
 
+import clsx from "clsx";
 import { signOut, useSession } from "next-auth/react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
@@ -46,11 +47,14 @@ export default function Header() {
               <Link
                 key={link.href}
                 href={link.href}
-                className={`rounded px-3 py-2 text-sm font-medium transition ${
-                  isActive
-                    ? "bg-teal-600 text-white"
-                    : "text-gray-600 hover:bg-gray-100 hover:text-gray-900"
-                }`}
+                className={clsx(
+                  "rounded px-3 py-2 text-sm font-medium transition",
+                  {
+                    "bg-teal-600 text-white": isActive,
+                    "text-gray-600 hover:bg-gray-100 hover:text-gray-900":
+                      !isActive,
+                  }
+                )}
               >
                 {link.label}
               </Link>
@@ -61,11 +65,14 @@ export default function Header() {
             <>
               <Link
                 href="/posts/new"
-                className={`rounded px-3 py-2 text-sm font-medium transition ${
-                  pathname === "/posts/new"
-                    ? "bg-teal-600 text-white"
-                    : "text-gray-600 hover:bg-gray-100 hover:text-gray-900"
-                }`}
+                className={clsx(
+                  "rounded px-3 py-2 text-sm font-medium transition",
+                  {
+                    "bg-teal-600 text-white": pathname === "/posts/new",
+                    "text-gray-600 hover:bg-gray-100 hover:text-gray-900":
+                      pathname !== "/posts/new",
+                  }
+                )}
               >
                 New Post
               </Link>
@@ -82,11 +89,14 @@ export default function Header() {
           ) : (
             <Link
               href="/login"
-              className={`rounded px-3 py-2 text-sm font-medium transition ${
-                pathname === "/login"
-                  ? "bg-teal-600 text-white"
-                  : "text-gray-600 hover:bg-gray-100 hover:text-gray-900"
-              }`}
+              className={clsx(
+                "rounded px-3 py-2 text-sm font-medium transition",
+                {
+                  "bg-teal-600 text-white": pathname === "/login",
+                  "text-gray-600 hover:bg-gray-100 hover:text-gray-900":
+                    pathname !== "/login",
+                }
+              )}
             >
               Sign In
             </Link>

@@ -40,6 +40,19 @@ export default async function Home() {
 
   return (
     <>
+      {/* Author */}
+      <p className="mb-4 text-sm font-bold text-gray-700">
+        Created by{" "}
+        <a
+          href="https://hpweb.dev/about"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="text-teal-600 underline hover:text-teal-800"
+        >
+          Hamed Panjeh
+        </a>
+      </p>
+
       {/* Hero */}
       <h1 className="mb-2 text-4xl font-bold text-gray-900">
         {session
@@ -50,6 +63,17 @@ export default async function Home() {
         A fullstack blog application built with Next.js 16, React 19, Prisma
         ORM, PostgreSQL, and NextAuth.js — with TypeScript, Tailwind CSS, Server
         Actions, and JWT authentication.
+      </p>
+      <p className="mb-4 inline-block rounded-md bg-teal-50 px-4 py-2 text-sm text-teal-800 border border-teal-200">
+        Want to build this app from scratch?{" "}
+        <a
+          href={TUTORIAL_URL}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="font-semibold text-teal-600 underline hover:text-teal-800"
+        >
+          Follow the 17-step tutorial series
+        </a>
       </p>
 
       {/* Quick actions */}
