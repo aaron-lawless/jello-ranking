@@ -313,14 +313,16 @@ export default async function Home() {
                     >
                       Tutorial
                     </a>
-                    <a
-                      href={`${REPO_URL}/tree/step${s.step}`}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="text-teal-600 hover:underline"
-                    >
-                      Branch
-                    </a>
+                    {s.step !== 9 && (
+                      <a
+                        href={`${REPO_URL}/tree/step${s.step}`}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="text-teal-600 hover:underline"
+                      >
+                        Branch
+                      </a>
+                    )}
                   </td>
                 </tr>
               ))}
