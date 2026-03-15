@@ -71,6 +71,7 @@ This project was built step-by-step following the [Next.js 16 Tutorial Series](h
 | 19   | Updating Posts                  | [Read](https://hpweb.dev/learning/nextjs/updating-posts-server-actions)        | [`step19`](https://github.com/HPWebdeveloper/Fullstack-Nextjs-React-Prisma-Postgres/tree/step19) |
 | 20   | Refactoring Pagination          | [Read](https://hpweb.dev/learning/nextjs/refactoring-pagination-server-components-suspense) | [`step20`](https://github.com/HPWebdeveloper/Fullstack-Nextjs-React-Prisma-Postgres/tree/step20) |
 | 21   | The use() Hook in Practice      | [Read](https://hpweb.dev/learning/nextjs/use-hook-suspense-server-client-streaming) | [`step21`](https://github.com/HPWebdeveloper/Fullstack-Nextjs-React-Prisma-Postgres/tree/step21) |
+| 22   | Middleware to Proxy Migration   | [Read](https://hpweb.dev/learning/nextjs/middleware-to-proxy-migration) | [`step22`](https://github.com/HPWebdeveloper/Fullstack-Nextjs-React-Prisma-Postgres/tree/step22) |
 
 ## Environment Variables
 

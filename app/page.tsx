@@ -87,6 +87,11 @@ const steps = [
     title: "The use() Hook in Practice",
     slug: "use-hook-suspense-server-client-streaming",
   },
+  {
+    step: 22,
+    title: "Middleware to Proxy Migration",
+    slug: "middleware-to-proxy-migration",
+  },
 ];
 
 export default async function Home() {
@@ -128,7 +133,7 @@ export default async function Home() {
           rel="noopener noreferrer"
           className="font-semibold text-teal-600 underline hover:text-teal-800"
         >
-          Follow the 21-step tutorial series
+          Follow the 22-step tutorial series
         </a>
       </p>
 
@@ -266,7 +271,7 @@ export default async function Home() {
             rel="noopener noreferrer"
             className="text-teal-600 hover:underline"
           >
-            21-step tutorial series
+            22-step tutorial series
           </a>
           . Each step builds on the previous one — from an empty Next.js project
           to a fully deployed CRUD application with authentication.
