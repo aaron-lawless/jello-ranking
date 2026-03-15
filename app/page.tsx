@@ -6,7 +6,7 @@ export const metadata = {
   title:
     "NextJs-FullStack-App-Blog — Fullstack Next.js 16 CRUD App with React 19, Prisma & Postgres",
   description:
-    "A fullstack blog application built with Next.js 16, React 19, Prisma ORM, PostgreSQL, NextAuth.js, Server Actions, and TypeScript. Register, sign in, create and delete posts.",
+    "A fullstack blog application built with Next.js 16, React 19, Prisma ORM, PostgreSQL, NextAuth.js, Server Actions, and TypeScript. Register, sign in, create, update, and delete posts.",
 };
 
 const REPO_URL =
@@ -92,6 +92,41 @@ const steps = [
     title: "Middleware to Proxy Migration",
     slug: "middleware-to-proxy-migration",
   },
+  {
+    step: 23,
+    title: "Error Handling",
+    slug: "error-handling-not-found",
+  },
+  {
+    step: 24,
+    title: "Loading UI & Skeletons",
+    slug: "loading-ui-skeletons",
+  },
+  {
+    step: 25,
+    title: "Dynamic Metadata & SEO",
+    slug: "dynamic-metadata-seo",
+  },
+  {
+    step: 26,
+    title: "Search & Filtering",
+    slug: "search-filtering-searchparams",
+  },
+  {
+    step: 27,
+    title: "Image Optimization",
+    slug: "image-optimization-next-image",
+  },
+  {
+    step: 28,
+    title: "useActionState for Forms",
+    slug: "useactionstate-form-handling",
+  },
+  {
+    step: 29,
+    title: "Prisma Optimize & Query Insights",
+    slug: "prisma-optimize-query-insights",
+  },
 ];
 
 export default async function Home() {
@@ -133,7 +168,7 @@ export default async function Home() {
           rel="noopener noreferrer"
           className="font-semibold text-teal-600 underline hover:text-teal-800"
         >
-          Follow the 22-step tutorial series
+          Follow the 29-step tutorial series
         </a>
       </p>
 
@@ -183,8 +218,8 @@ export default async function Home() {
             Blog Posts
           </h3>
           <p className="text-gray-600">
-            Create, read, and delete blog posts stored in a PostgreSQL database
-            via Prisma ORM.
+            Create, read, update, and delete blog posts stored in a PostgreSQL
+            database via Prisma ORM.
           </p>
         </div>
         <div className="p-6 bg-white rounded-lg shadow-md">
@@ -267,17 +302,32 @@ export default async function Home() {
           <li>Postico (Postgres GUI)</li>
           <li>VS Code Prisma Extension</li>
           <li>
-            <a href="https://prismabuilder.io" target="_blank" rel="noopener noreferrer" className="text-teal-600 hover:underline">
+            <a
+              href="https://prismabuilder.io"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-teal-600 hover:underline"
+            >
               PrismaBuilder.io
             </a>
           </li>
           <li>
-            <a href="https://optimize.prisma.io" target="_blank" rel="noopener noreferrer" className="text-teal-600 hover:underline">
+            <a
+              href="https://optimize.prisma.io"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-teal-600 hover:underline"
+            >
               Prisma Optimize
             </a>
           </li>
           <li>
-            <a href="https://prisma.io" target="_blank" rel="noopener noreferrer" className="text-teal-600 hover:underline">
+            <a
+              href="https://prisma.io"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-teal-600 hover:underline"
+            >
               prisma.io
             </a>
           </li>
@@ -291,31 +341,75 @@ export default async function Home() {
         </h2>
         <div className="grid gap-4 text-sm text-gray-600 sm:grid-cols-2 lg:grid-cols-3">
           <ul className="space-y-1">
-            <li><strong>App Router</strong> — file-based routing</li>
-            <li><strong>Server Components</strong> — default rendering</li>
-            <li><strong>Client Components</strong> — &quot;use client&quot; directive</li>
-            <li><strong>Layouts</strong> — shared UI with layout.tsx</li>
-            <li><strong>Dynamic Routes</strong> — [id] segments</li>
-            <li><strong>Route Handlers</strong> — API endpoints</li>
-            <li><strong>Server Actions</strong> — form mutations</li>
+            <li>
+              <strong>App Router</strong> — file-based routing
+            </li>
+            <li>
+              <strong>Server Components</strong> — default rendering
+            </li>
+            <li>
+              <strong>Client Components</strong> — &quot;use client&quot;
+              directive
+            </li>
+            <li>
+              <strong>Layouts</strong> — shared UI with layout.tsx
+            </li>
+            <li>
+              <strong>Dynamic Routes</strong> — [id] segments
+            </li>
+            <li>
+              <strong>Route Handlers</strong> — API endpoints
+            </li>
+            <li>
+              <strong>Server Actions</strong> — form mutations
+            </li>
           </ul>
           <ul className="space-y-1">
-            <li><strong>Proxy (Middleware)</strong> — route protection</li>
-            <li><strong>Streaming & Suspense</strong> — progressive rendering</li>
-            <li><strong>loading.tsx</strong> — skeleton loading states</li>
-            <li><strong>error.tsx</strong> — error boundaries</li>
-            <li><strong>not-found.tsx</strong> — custom 404 pages</li>
-            <li><strong>generateMetadata</strong> — dynamic SEO</li>
-            <li><strong>Open Graph tags</strong> — social sharing</li>
+            <li>
+              <strong>Proxy (Middleware)</strong> — route protection
+            </li>
+            <li>
+              <strong>Streaming & Suspense</strong> — progressive rendering
+            </li>
+            <li>
+              <strong>loading.tsx</strong> — skeleton loading states
+            </li>
+            <li>
+              <strong>error.tsx</strong> — error boundaries
+            </li>
+            <li>
+              <strong>not-found.tsx</strong> — custom 404 pages
+            </li>
+            <li>
+              <strong>generateMetadata</strong> — dynamic SEO
+            </li>
+            <li>
+              <strong>Open Graph tags</strong> — social sharing
+            </li>
           </ul>
           <ul className="space-y-1">
-            <li><strong>searchParams</strong> — URL-based state</li>
-            <li><strong>next/image</strong> — image optimization</li>
-            <li><strong>next/link</strong> — client-side navigation</li>
-            <li><strong>next/navigation</strong> — redirect, notFound, useRouter</li>
-            <li><strong>next/font</strong> — font optimization</li>
-            <li><strong>Title template</strong> — consistent page titles</li>
-            <li><strong>remotePatterns</strong> — external image config</li>
+            <li>
+              <strong>searchParams</strong> — URL-based state
+            </li>
+            <li>
+              <strong>next/image</strong> — image optimization
+            </li>
+            <li>
+              <strong>next/link</strong> — client-side navigation
+            </li>
+            <li>
+              <strong>next/navigation</strong> — redirect, notFound, useRouter,
+              usePathname
+            </li>
+            <li>
+              <strong>next/font</strong> — font optimization
+            </li>
+            <li>
+              <strong>Title template</strong> — consistent page titles
+            </li>
+            <li>
+              <strong>remotePatterns</strong> — external image config
+            </li>
           </ul>
         </div>
       </div>
@@ -327,21 +421,48 @@ export default async function Home() {
         </h2>
         <div className="grid gap-4 text-sm text-gray-600 sm:grid-cols-2">
           <ul className="space-y-1">
-            <li><strong>Server Components</strong> — async components with direct data access</li>
-            <li><strong>Client Components</strong> — interactive UI with hooks</li>
-            <li><strong>use() hook</strong> — read promises during render</li>
-            <li><strong>useActionState</strong> — form state with server actions</li>
-            <li><strong>useFormStatus</strong> — pending state for forms</li>
-            <li><strong>&lt;Suspense&gt;</strong> — loading boundaries & streaming</li>
+            <li>
+              <strong>Server Components</strong> — async components with direct
+              data access
+            </li>
+            <li>
+              <strong>Client Components</strong> — interactive UI with hooks
+            </li>
+            <li>
+              <strong>use() hook</strong> — read promises during render
+            </li>
+            <li>
+              <strong>useActionState</strong> — form state with server actions
+            </li>
+            <li>
+              <strong>useFormStatus</strong> — pending state for forms
+            </li>
+            <li>
+              <strong>&lt;Suspense&gt;</strong> — loading boundaries & streaming
+            </li>
           </ul>
           <ul className="space-y-1">
-            <li><strong>useState</strong> — client-side state management</li>
-            <li><strong>useEffect</strong> — side effects & data fetching</li>
-            <li><strong>useSession</strong> — client-side session access</li>
-            <li><strong>useRouter</strong> — programmatic navigation</li>
-            <li><strong>useSearchParams</strong> — reading URL search params</li>
-            <li><strong>useRef</strong> — mutable refs (debounce timers)</li>
-            <li><strong>form action</strong> — server action as form handler</li>
+            <li>
+              <strong>useState</strong> — client-side state management
+            </li>
+            <li>
+              <strong>useEffect</strong> — side effects & data fetching
+            </li>
+            <li>
+              <strong>useSession</strong> — client-side session access
+            </li>
+            <li>
+              <strong>useRouter</strong> — programmatic navigation
+            </li>
+            <li>
+              <strong>useSearchParams</strong> — reading URL search params
+            </li>
+            <li>
+              <strong>useRef</strong> — mutable refs (debounce timers)
+            </li>
+            <li>
+              <strong>form action</strong> — server action as form handler
+            </li>
           </ul>
         </div>
       </div>
@@ -359,7 +480,7 @@ export default async function Home() {
             rel="noopener noreferrer"
             className="text-teal-600 hover:underline"
           >
-            22-step tutorial series
+            29-step tutorial series
           </a>
           . Each step builds on the previous one — from an empty Next.js project
           to a fully deployed CRUD application with authentication.
@@ -401,7 +522,7 @@ export default async function Home() {
                     >
                       Tutorial
                     </a>
-                    {s.step !== 9 && (
+                    {s.step !== 9 && s.step !== 29 && (
                       <a
                         href={`${REPO_URL}/tree/step${s.step}`}
                         target="_blank"
