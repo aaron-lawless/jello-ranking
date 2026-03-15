@@ -1,6 +1,7 @@
+import { Analytics } from "@vercel/analytics/react";
+import clsx from "clsx";
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
-import clsx from "clsx";
 import "./globals.css";
 import Header from "./Header";
 import Providers from "./providers";
@@ -45,6 +46,7 @@ export default function RootLayout({
             </footer>
           </div>
         </Providers>
+        <Analytics />
       </body>
     </html>
   );
