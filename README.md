@@ -58,7 +58,7 @@ This project was built step-by-step following the [Next.js 16 Tutorial Series](h
 | 6    | Seeding Test Data               | [Read](https://hpweb.dev/learning/nextjs/seeding-test-data)                    | [`step6`](https://github.com/HPWebdeveloper/Fullstack-Nextjs-React-Prisma-Postgres/tree/step6)   |
 | 7    | Prisma Client Singleton         | [Read](https://hpweb.dev/learning/nextjs/prisma-client-singleton)              | [`step7`](https://github.com/HPWebdeveloper/Fullstack-Nextjs-React-Prisma-Postgres/tree/step7)   |
 | 8    | Rendering Posts from Database   | [Read](https://hpweb.dev/learning/nextjs/rendering-posts-from-database)        | [`step8`](https://github.com/HPWebdeveloper/Fullstack-Nextjs-React-Prisma-Postgres/tree/step8)   |
-| 9    | Advanced Prisma Queries         | [Read](https://hpweb.dev/learning/nextjs/advanced-prisma-queries)              | [`step9`](https://github.com/HPWebdeveloper/Fullstack-Nextjs-React-Prisma-Postgres/tree/step9)   |
+| 9    | Advanced Prisma Queries         | [Read](https://hpweb.dev/learning/nextjs/advanced-prisma-queries)              | —                                                                                                |
 | 10   | Dynamic Routes                  | [Read](https://hpweb.dev/learning/nextjs/dynamic-routes)                       | [`step10`](https://github.com/HPWebdeveloper/Fullstack-Nextjs-React-Prisma-Postgres/tree/step10) |
 | 11   | API Route Handlers              | [Read](https://hpweb.dev/learning/nextjs/api-route-handlers)                   | [`step11`](https://github.com/HPWebdeveloper/Fullstack-Nextjs-React-Prisma-Postgres/tree/step11) |
 | 12   | Client Components & Pagination  | [Read](https://hpweb.dev/learning/nextjs/client-components-pagination)         | [`step12`](https://github.com/HPWebdeveloper/Fullstack-Nextjs-React-Prisma-Postgres/tree/step12) |
@@ -72,6 +72,7 @@ This project was built step-by-step following the [Next.js 16 Tutorial Series](h
 | 20   | Refactoring Pagination          | [Read](https://hpweb.dev/learning/nextjs/refactoring-pagination-server-components-suspense) | [`step20`](https://github.com/HPWebdeveloper/Fullstack-Nextjs-React-Prisma-Postgres/tree/step20) |
 | 21   | The use() Hook in Practice      | [Read](https://hpweb.dev/learning/nextjs/use-hook-suspense-server-client-streaming) | [`step21`](https://github.com/HPWebdeveloper/Fullstack-Nextjs-React-Prisma-Postgres/tree/step21) |
 | 22   | Middleware to Proxy Migration   | [Read](https://hpweb.dev/learning/nextjs/middleware-to-proxy-migration) | [`step22`](https://github.com/HPWebdeveloper/Fullstack-Nextjs-React-Prisma-Postgres/tree/step22) |
+| 23   | Error Handling                  | [Read](https://hpweb.dev/learning/nextjs/error-handling-not-found) | [`step23`](https://github.com/HPWebdeveloper/Fullstack-Nextjs-React-Prisma-Postgres/tree/step23) |
 
 ## Environment Variables
 

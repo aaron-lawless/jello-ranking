@@ -10,6 +10,9 @@ type Props = {
 export default async function PostList({ page }: Props) {
   const skip = (page - 1) * POSTS_PER_PAGE;
 
+  // Uncomment the line below to test the error boundary in Step 23
+  //   throw new Error("Test error boundary");
+
   const [posts, total] = await Promise.all([
     prisma.post.findMany({
       include: { author: true },
