@@ -2,6 +2,12 @@ import { auth } from "@/auth";
 import prisma from "@/lib/prisma";
 import { NextResponse } from "next/server";
 
+/**
+ * This GET method is no longer used in the app,
+ * but it's here for demonstration purposes
+ * and can be useful for future API routes
+ * that need to fetch posts with pagination.
+ */
 export async function GET(request: Request) {
   const { searchParams } = new URL(request.url);
   const take = Number(searchParams.get("take")) || undefined;
@@ -20,6 +26,12 @@ export async function GET(request: Request) {
   return NextResponse.json({ posts, total });
 }
 
+/**
+ * This POST method is no longer used in the app,
+ * but it's here for demonstration purposes
+ * and can be useful for future API routes
+ * that need to create posts via API instead of Server Actions.
+ */
 export async function POST(request: Request) {
   const session = await auth();
 

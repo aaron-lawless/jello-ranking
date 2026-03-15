@@ -69,6 +69,7 @@ This project was built step-by-step following the [Next.js 16 Tutorial Series](h
 | 17   | Deleting Posts                  | [Read](https://hpweb.dev/learning/nextjs/deleting-posts)                       | [`step17`](https://github.com/HPWebdeveloper/Fullstack-Nextjs-React-Prisma-Postgres/tree/step17) |
 | 18   | Deploy to Vercel                | [Read](https://hpweb.dev/learning/nextjs/deploy-vercel-prisma-postgres)        | [`step18`](https://github.com/HPWebdeveloper/Fullstack-Nextjs-React-Prisma-Postgres/tree/step18) |
 | 19   | Updating Posts                  | [Read](https://hpweb.dev/learning/nextjs/updating-posts-server-actions)        | [`step19`](https://github.com/HPWebdeveloper/Fullstack-Nextjs-React-Prisma-Postgres/tree/step19) |
+| 20   | Refactoring Pagination          | [Read](https://hpweb.dev/learning/nextjs/refactoring-pagination-server-components-suspense) | [`step20`](https://github.com/HPWebdeveloper/Fullstack-Nextjs-React-Prisma-Postgres/tree/step20) |
 
 ## Environment Variables
 
