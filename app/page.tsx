@@ -258,6 +258,94 @@ export default async function Home() {
         </div>
       </div>
 
+      {/* Tools */}
+      <div className="mb-12">
+        <h2 className="mb-4 text-2xl font-bold text-gray-900">Tools</h2>
+        <ul className="grid gap-1 text-sm text-gray-600 sm:grid-cols-2 lg:grid-cols-3">
+          <li>Turbopack (dev server)</li>
+          <li>Prisma Studio</li>
+          <li>Postico (Postgres GUI)</li>
+          <li>VS Code Prisma Extension</li>
+          <li>
+            <a href="https://prismabuilder.io" target="_blank" rel="noopener noreferrer" className="text-teal-600 hover:underline">
+              PrismaBuilder.io
+            </a>
+          </li>
+          <li>
+            <a href="https://optimize.prisma.io" target="_blank" rel="noopener noreferrer" className="text-teal-600 hover:underline">
+              Prisma Optimize
+            </a>
+          </li>
+          <li>
+            <a href="https://prisma.io" target="_blank" rel="noopener noreferrer" className="text-teal-600 hover:underline">
+              prisma.io
+            </a>
+          </li>
+        </ul>
+      </div>
+
+      {/* Next.js Features */}
+      <div className="mb-12">
+        <h2 className="mb-4 text-2xl font-bold text-gray-900">
+          Next.js Features Covered
+        </h2>
+        <div className="grid gap-4 text-sm text-gray-600 sm:grid-cols-2 lg:grid-cols-3">
+          <ul className="space-y-1">
+            <li><strong>App Router</strong> — file-based routing</li>
+            <li><strong>Server Components</strong> — default rendering</li>
+            <li><strong>Client Components</strong> — &quot;use client&quot; directive</li>
+            <li><strong>Layouts</strong> — shared UI with layout.tsx</li>
+            <li><strong>Dynamic Routes</strong> — [id] segments</li>
+            <li><strong>Route Handlers</strong> — API endpoints</li>
+            <li><strong>Server Actions</strong> — form mutations</li>
+          </ul>
+          <ul className="space-y-1">
+            <li><strong>Proxy (Middleware)</strong> — route protection</li>
+            <li><strong>Streaming & Suspense</strong> — progressive rendering</li>
+            <li><strong>loading.tsx</strong> — skeleton loading states</li>
+            <li><strong>error.tsx</strong> — error boundaries</li>
+            <li><strong>not-found.tsx</strong> — custom 404 pages</li>
+            <li><strong>generateMetadata</strong> — dynamic SEO</li>
+            <li><strong>Open Graph tags</strong> — social sharing</li>
+          </ul>
+          <ul className="space-y-1">
+            <li><strong>searchParams</strong> — URL-based state</li>
+            <li><strong>next/image</strong> — image optimization</li>
+            <li><strong>next/link</strong> — client-side navigation</li>
+            <li><strong>next/navigation</strong> — redirect, notFound, useRouter</li>
+            <li><strong>next/font</strong> — font optimization</li>
+            <li><strong>Title template</strong> — consistent page titles</li>
+            <li><strong>remotePatterns</strong> — external image config</li>
+          </ul>
+        </div>
+      </div>
+
+      {/* React Features */}
+      <div className="mb-12">
+        <h2 className="mb-4 text-2xl font-bold text-gray-900">
+          React 19 Features Covered
+        </h2>
+        <div className="grid gap-4 text-sm text-gray-600 sm:grid-cols-2">
+          <ul className="space-y-1">
+            <li><strong>Server Components</strong> — async components with direct data access</li>
+            <li><strong>Client Components</strong> — interactive UI with hooks</li>
+            <li><strong>use() hook</strong> — read promises during render</li>
+            <li><strong>useActionState</strong> — form state with server actions</li>
+            <li><strong>useFormStatus</strong> — pending state for forms</li>
+            <li><strong>&lt;Suspense&gt;</strong> — loading boundaries & streaming</li>
+          </ul>
+          <ul className="space-y-1">
+            <li><strong>useState</strong> — client-side state management</li>
+            <li><strong>useEffect</strong> — side effects & data fetching</li>
+            <li><strong>useSession</strong> — client-side session access</li>
+            <li><strong>useRouter</strong> — programmatic navigation</li>
+            <li><strong>useSearchParams</strong> — reading URL search params</li>
+            <li><strong>useRef</strong> — mutable refs (debounce timers)</li>
+            <li><strong>form action</strong> — server action as form handler</li>
+          </ul>
+        </div>
+      </div>
+
       {/* How it was built */}
       <div className="mb-12">
         <h2 className="mb-4 text-2xl font-bold text-gray-900">
