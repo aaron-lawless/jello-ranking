@@ -73,6 +73,7 @@ This project was built step-by-step following the [Next.js 16 Tutorial Series](h
 | 21   | The use() Hook in Practice      | [Read](https://hpweb.dev/learning/nextjs/use-hook-suspense-server-client-streaming) | [`step21`](https://github.com/HPWebdeveloper/Fullstack-Nextjs-React-Prisma-Postgres/tree/step21) |
 | 22   | Middleware to Proxy Migration   | [Read](https://hpweb.dev/learning/nextjs/middleware-to-proxy-migration) | [`step22`](https://github.com/HPWebdeveloper/Fullstack-Nextjs-React-Prisma-Postgres/tree/step22) |
 | 23   | Error Handling                  | [Read](https://hpweb.dev/learning/nextjs/error-handling-not-found) | [`step23`](https://github.com/HPWebdeveloper/Fullstack-Nextjs-React-Prisma-Postgres/tree/step23) |
+| 24   | Loading UI & Skeletons          | [Read](https://hpweb.dev/learning/nextjs/loading-ui-skeletons) | [`step24`](https://github.com/HPWebdeveloper/Fullstack-Nextjs-React-Prisma-Postgres/tree/step24) |
 
 ## Environment Variables
 
