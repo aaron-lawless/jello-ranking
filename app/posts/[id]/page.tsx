@@ -16,7 +16,9 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   });
 
   return {
-    title: post ? `${post.title} — NextJs-FullStack-App-Blog-APP` : "Post Not Found",
+    title: post
+      ? `${post.title} — NextJs-FullStack-App-Blog-APP`
+      : "Post Not Found",
   };
 }
 
@@ -47,7 +49,17 @@ export default async function PostPage({ params }: Props) {
       <article className="p-8 bg-white rounded-lg shadow-md">
         <div className="flex items-start justify-between mb-2">
           <h2 className="text-3xl font-bold text-gray-900">{post.title}</h2>
-          {isAuthor && <DeleteButton postId={post.id} />}
+          {isAuthor && (
+            <div className="flex items-center gap-2">
+              <Link
+                href={`/posts/${post.id}/edit`}
+                className="px-3 py-1 text-sm text-teal-600 border border-teal-300 rounded hover:bg-teal-50"
+              >
+                Edit
+              </Link>
+              <DeleteButton postId={post.id} />
+            </div>
+          )}
         </div>
         <p className="mb-6 text-sm text-gray-500">
           By {post.author?.name ?? "Unknown"} &middot;{" "}

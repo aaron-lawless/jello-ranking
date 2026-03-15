@@ -64,3 +64,39 @@ export async function deletePost(postId: number) {
 
   redirect("/posts");
 }
+
+export async function updatePost(postId: number, formData: FormData) {
+  const session = await auth();
+
+  if (!session?.user?.email) {
+    throw new Error("You must be signed in to edit a post");
+  }
+
+  // Find the post and verify ownership
+  const post = await prisma.post.findUnique({
+    where: { id: postId },
+    include: { author: true },
+  });
+
+  if (!post) {
+    throw new Error("Post not found");
+  }
+
+  if (post.author?.email !== session.user.email) {
+    throw new Error("You can only edit your own posts");
+  }
+
+  const title = formData.get("title") as string;
+  const content = formData.get("content") as string;
+
+  if (!title || !content) {
+    throw new Error("Title and content are required");
+  }
+
+  await prisma.post.update({
+    where: { id: postId },
+    data: { title, content },
+  });
+
+  redirect(`/posts/${postId}`);
+}
