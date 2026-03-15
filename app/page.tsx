@@ -129,6 +129,84 @@ const steps = [
   },
 ];
 
+const commands = [
+  {
+    command: "pnpm create next-app@latest",
+    purpose: "Scaffold a new Next.js project",
+    steps: [1],
+  },
+  {
+    command: "pnpm dev",
+    purpose: "Start dev server with Turbopack",
+    steps: [1],
+  },
+  {
+    command: "pnpm add @prisma/client @prisma/adapter-pg",
+    purpose: "Install Prisma client and adapter",
+    steps: [4],
+  },
+  {
+    command: "pnpm add -D prisma tsx",
+    purpose: "Install Prisma CLI and tsx runner",
+    steps: [4],
+  },
+  {
+    command: "npx prisma init",
+    purpose: "Initialize Prisma in the project",
+    steps: [4],
+  },
+  {
+    command: "npx prisma generate",
+    purpose: "Generate the Prisma Client",
+    steps: [4, 6],
+  },
+  {
+    command: "npx prisma studio",
+    purpose: "Open database GUI in browser",
+    steps: [4, 5, 6],
+  },
+  {
+    command: "npx prisma migrate dev --name <name>",
+    purpose: "Create and apply a migration",
+    steps: [5, 6],
+  },
+  {
+    command: "npx prisma db pull",
+    purpose: "Pull schema from live database",
+    steps: [5, 6],
+  },
+  {
+    command: "pnpm add bcryptjs",
+    purpose: "Install bcrypt for password hashing",
+    steps: [6],
+  },
+  {
+    command: "npx prisma db seed",
+    purpose: "Seed database with test data",
+    steps: [6, 8],
+  },
+  {
+    command: "npx prisma migrate reset",
+    purpose: "Reset, re-migrate, and re-seed",
+    steps: [6],
+  },
+  {
+    command: "pnpm add next-auth@beta",
+    purpose: "Install NextAuth.js",
+    steps: [13],
+  },
+  {
+    command: "openssl rand -base64 32",
+    purpose: "Generate a secure AUTH_SECRET",
+    steps: [13, 18],
+  },
+  {
+    command: "npx prisma migrate deploy",
+    purpose: "Apply pending migrations (production)",
+    steps: [6, 18],
+  },
+];
+
 export default async function Home() {
   const session = await auth();
   const postCount = await prisma.post.count();
@@ -532,6 +610,59 @@ export default async function Home() {
                         Branch
                       </a>
                     )}
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      {/* Commands Reference */}
+      <div className="mb-12">
+        <h2 className="mb-4 text-2xl font-bold text-gray-900">
+          Commands Reference
+        </h2>
+        <p className="mb-4 text-sm text-gray-600">
+          All terminal commands used throughout the tutorial series.
+        </p>
+        <div className="overflow-x-auto">
+          <table className="w-full text-sm text-left text-gray-600 border border-gray-200 rounded">
+            <thead className="bg-gray-50">
+              <tr>
+                <th className="px-3 py-2 font-semibold text-gray-700">
+                  Command
+                </th>
+                <th className="px-3 py-2 font-semibold text-gray-700">
+                  Purpose
+                </th>
+                <th className="px-3 py-2 font-semibold text-gray-700">
+                  Tutorial Step(s)
+                </th>
+              </tr>
+            </thead>
+            <tbody>
+              {commands.map((c, i) => (
+                <tr key={i} className="border-t border-gray-100">
+                  <td className="px-3 py-2 font-mono text-xs">{c.command}</td>
+                  <td className="px-3 py-2">{c.purpose}</td>
+                  <td className="px-3 py-2 space-x-1">
+                    {c.steps.map((stepNum) => {
+                      const s = steps.find((st) => st.step === stepNum);
+                      return s ? (
+                        <a
+                          key={stepNum}
+                          href={`${TUTORIAL_URL}/${s.slug}`}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="text-teal-600 hover:underline"
+                        >
+                          Step {stepNum}
+                        </a>
+                      ) : (
+                        <span key={stepNum}>Step {stepNum}</span>
+                      );
+                    })}
                   </td>
                 </tr>
               ))}
