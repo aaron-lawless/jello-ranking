@@ -3,6 +3,11 @@ import prisma from "@/lib/prisma";
 import { NextResponse } from "next/server";
 
 /**
+ * The GET and POST methods in this file are not currently used in the app,
+ * Even use() hook in Step21 is using the promise returned from prisma.post.findMany directly,
+ */
+
+/**
  * This GET method is no longer used in the app,
  * but it's here for demonstration purposes
  * and can be useful for future API routes
