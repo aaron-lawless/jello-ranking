@@ -3,6 +3,8 @@ import prisma from "@/lib/prisma";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { Suspense } from "react";
+import AuthorPosts from "./AuthorPosts";
 import DeleteButton from "./DeleteButton";
 
 type Props = {
@@ -37,6 +39,16 @@ export default async function PostPage({ params }: Props) {
 
   const isAuthor = session?.user?.email === post.author?.email;
 
+  // Start the query but do NOT await — pass the promise to the client
+  const authorPostsPromise = prisma.post.findMany({
+    where: {
+      authorId: post.authorId,
+      id: { not: post.id },
+    },
+    orderBy: { createdAt: "desc" },
+    select: { id: true, title: true, createdAt: true },
+  });
+
   return (
     <>
       <Link
@@ -69,6 +81,17 @@ export default async function PostPage({ params }: Props) {
           <p>{post.content}</p>
         </div>
       </article>
+
+      <Suspense
+        fallback={
+          <p className="mt-8 text-sm text-gray-400">Loading more posts...</p>
+        }
+      >
+        <AuthorPosts
+          promise={authorPostsPromise}
+          authorName={post.author?.name ?? "Unknown"}
+        />
+      </Suspense>
     </>
   );
 }

@@ -82,6 +82,11 @@ const steps = [
     title: "Refactoring Pagination",
     slug: "refactoring-pagination-server-components-suspense",
   },
+  {
+    step: 21,
+    title: "The use() Hook in Practice",
+    slug: "use-hook-suspense-server-client-streaming",
+  },
 ];
 
 export default async function Home() {
@@ -123,7 +128,7 @@ export default async function Home() {
           rel="noopener noreferrer"
           className="font-semibold text-teal-600 underline hover:text-teal-800"
         >
-          Follow the 20-step tutorial series
+          Follow the 21-step tutorial series
         </a>
       </p>
 
@@ -261,7 +266,7 @@ export default async function Home() {
             rel="noopener noreferrer"
             className="text-teal-600 hover:underline"
           >
-            20-step tutorial series
+            21-step tutorial series
           </a>
           . Each step builds on the previous one — from an empty Next.js project
           to a fully deployed CRUD application with authentication.
