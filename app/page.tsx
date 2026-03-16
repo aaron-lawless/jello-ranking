@@ -16,7 +16,7 @@ const TUTORIAL_URL = "https://hpweb.dev/learning/nextjs";
 const steps = [
   {
     step: 1,
-    title: "Project Setup & App Router",
+    title: "Your First Next.js Page",
     slug: "project-setup-app-router",
   },
   { step: 2, title: "File-Based Routing", slug: "file-based-routing-pages" },
@@ -25,26 +25,34 @@ const steps = [
     title: "Layouts & Navigation",
     slug: "layouts-navigation-client-components",
   },
-  { step: 4, title: "Prisma ORM Setup", slug: "prisma-orm-database-setup" },
+  {
+    step: 4,
+    title: "Introduction to Prisma ORM",
+    slug: "prisma-orm-database-setup",
+  },
   {
     step: 5,
-    title: "Schema Design & Migrations",
+    title: "Modeling Your Data",
     slug: "schema-design-models-migrations",
   },
   { step: 6, title: "Seeding Test Data", slug: "seeding-test-data" },
   {
     step: 7,
-    title: "Prisma Client Singleton",
+    title: "Connecting to the Database",
     slug: "prisma-client-singleton",
   },
-  { step: 8, title: "Rendering Posts", slug: "rendering-posts-from-database" },
+  {
+    step: 8,
+    title: "Rendering Posts from the Database",
+    slug: "rendering-posts-from-database",
+  },
   {
     step: 9,
     title: "Advanced Prisma Queries",
     slug: "advanced-prisma-queries",
   },
   { step: 10, title: "Dynamic Routes", slug: "dynamic-routes" },
-  { step: 11, title: "API Route Handlers", slug: "api-route-handlers" },
+  { step: 11, title: "Building an API", slug: "api-route-handlers" },
   {
     step: 12,
     title: "Client Components & Pagination",
@@ -52,18 +60,18 @@ const steps = [
   },
   {
     step: 13,
-    title: "Authentication Setup",
+    title: "Adding Authentication",
     slug: "authentication-nextauth-setup",
   },
-  { step: 14, title: "Login & Register Forms", slug: "login-register-forms" },
+  { step: 14, title: "Login & Register", slug: "login-register-forms" },
   {
     step: 15,
-    title: "Session & Middleware",
+    title: "Session & Protected UI",
     slug: "session-protected-routes-middleware",
   },
   {
     step: 16,
-    title: "Creating Posts (Server Actions)",
+    title: "Creating Posts",
     slug: "creating-posts-server-actions",
   },
   { step: 17, title: "Deleting Posts", slug: "deleting-posts" },
@@ -119,7 +127,7 @@ const steps = [
   },
   {
     step: 28,
-    title: "Validation with Zod",
+    title: "Input Validation with Zod",
     slug: "zod-validation",
   },
   {
@@ -129,7 +137,7 @@ const steps = [
   },
   {
     step: 30,
-    title: "Prisma Query Insights",
+    title: "Profiling Queries with Prisma Query Insights",
     slug: "prisma-optimize-query-insights",
   },
 ];
@@ -610,7 +618,7 @@ export default async function Home() {
                     >
                       Tutorial
                     </a>
-                    {s.step !== 9 && s.step !== 29 && (
+                    {s.step !== 9 && s.step !== 30 && (
                       <a
                         href={`${REPO_URL}/tree/step${s.step}`}
                         target="_blank"

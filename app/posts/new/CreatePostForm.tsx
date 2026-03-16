@@ -31,6 +31,11 @@ export default function CreatePostForm() {
             className="w-full px-3 py-2 border border-gray-300 rounded focus:outline-none focus:ring-2 focus:ring-teal-500"
             placeholder="Your post title"
           />
+          {state?.fieldErrors?.title && (
+            <p className="mt-1 text-sm text-red-600">
+              {state.fieldErrors.title[0]}
+            </p>
+          )}
         </div>
 
         <div>
@@ -48,6 +53,11 @@ export default function CreatePostForm() {
             className="w-full px-3 py-2 border border-gray-300 rounded focus:outline-none focus:ring-2 focus:ring-teal-500"
             placeholder="Write your post content..."
           />
+          {state?.fieldErrors?.content && (
+            <p className="mt-1 text-sm text-red-600">
+              {state.fieldErrors.content[0]}
+            </p>
+          )}
         </div>
 
         <SubmitButton />

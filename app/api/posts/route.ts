@@ -1,5 +1,6 @@
-import { auth } from "@/auth";
 import prisma from "@/lib/prisma";
+import { registerSchema } from "@/lib/validations";
+import bcrypt from "bcryptjs";
 import { NextResponse } from "next/server";
 
 /**
@@ -38,35 +39,48 @@ export async function GET(request: Request) {
  * that need to create posts via API instead of Server Actions.
  */
 export async function POST(request: Request) {
-  const session = await auth();
-
-  if (!session?.user) {
-    return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
-  }
-
   try {
     const body = await request.json();
 
-    if (!body.title || !body.content) {
+    const result = registerSchema.safeParse(body);
+
+    if (!result.success) {
       return NextResponse.json(
-        { error: "Title and content are required" },
+        { error: result.error.flatten().fieldErrors },
         { status: 400 },
       );
     }
 
-    const post = await prisma.post.create({
-      data: {
-        title: body.title,
-        content: body.content,
-        authorId: body.authorId,
-      },
-      include: { author: true },
+    const { email, password, name } = result.data;
+
+    const existingUser = await prisma.user.findUnique({
+      where: { email },
     });
 
-    return NextResponse.json(post, { status: 201 });
+    if (existingUser) {
+      return NextResponse.json(
+        { error: "A user with this email already exists" },
+        { status: 409 },
+      );
+    }
+
+    const hashedPassword = await bcrypt.hash(password, 10);
+
+    const user = await prisma.user.create({
+      data: {
+        email,
+        name: name || null,
+        password: hashedPassword,
+      },
+    });
+
+    return NextResponse.json(
+      { id: user.id, email: user.email, name: user.name },
+      { status: 201 },
+    );
   } catch (error) {
     return NextResponse.json(
-      { error: "Failed to create post" },
+      { error: "Failed to create user" },
       { status: 500 },
     );
   }

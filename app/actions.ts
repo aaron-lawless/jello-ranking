@@ -2,6 +2,7 @@
 
 import { auth } from "@/auth";
 import prisma from "@/lib/prisma";
+import { createPostSchema, updatePostSchema } from "@/lib/validations";
 import { redirect } from "next/navigation";
 
 export async function createPost(formData: FormData) {
@@ -73,7 +74,6 @@ export async function updatePost(postId: number, formData: FormData) {
     throw new Error("You must be signed in to edit a post");
   }
 
-  // Find the post and verify ownership
   const post = await prisma.post.findUnique({
     where: { id: postId },
     include: { author: true },
@@ -87,12 +87,19 @@ export async function updatePost(postId: number, formData: FormData) {
     throw new Error("You can only edit your own posts");
   }
 
-  const title = formData.get("title") as string;
-  const content = formData.get("content") as string;
+  const result = updatePostSchema.safeParse({
+    title: formData.get("title"),
+    content: formData.get("content"),
+  });
 
-  if (!title || !content) {
-    throw new Error("Title and content are required");
+  if (!result.success) {
+    const firstError = Object.values(
+      result.error.flatten().fieldErrors,
+    )[0]?.[0];
+    throw new Error(firstError || "Invalid input");
   }
+
+  const { title, content } = result.data;
 
   await prisma.post.update({
     where: { id: postId },
@@ -103,7 +110,7 @@ export async function updatePost(postId: number, formData: FormData) {
 }
 
 export async function createPostWithState(
-  prevState: { error: string } | null,
+  prevState: { error?: string; fieldErrors?: Record<string, string[]> } | null,
   formData: FormData,
 ) {
   const session = await auth();
@@ -112,16 +119,21 @@ export async function createPostWithState(
     return { error: "You must be signed in to create a post" };
   }
 
-  const title = formData.get("title") as string;
-  const content = formData.get("content") as string;
+  const result = createPostSchema.safeParse({
+    title: formData.get("title"),
+    content: formData.get("content"),
+  });
 
-  if (!title?.trim()) {
-    return { error: "Title is required" };
+  if (!result.success) {
+    return {
+      fieldErrors: result.error.flatten().fieldErrors as Record<
+        string,
+        string[]
+      >,
+    };
   }
 
-  if (!content?.trim()) {
-    return { error: "Content is required" };
-  }
+  const { title, content } = result.data;
 
   const user = await prisma.user.findUnique({
     where: { email: session.user.email },
@@ -134,7 +146,7 @@ export async function createPostWithState(
   let post;
   try {
     post = await prisma.post.create({
-      data: { title: title.trim(), content: content.trim(), authorId: user.id },
+      data: { title, content, authorId: user.id },
     });
   } catch {
     return { error: "Failed to create post. Please try again." };
