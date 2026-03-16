@@ -6,6 +6,7 @@ import {
   Features,
   HowItWasBuilt,
   NextjsFeatures,
+  NextjsImports,
   ReactFeatures,
   Stats,
   TechStack,
@@ -97,6 +98,7 @@ export default async function Home() {
       <Tools />
       <NextjsFeatures />
       <ReactFeatures />
+      <NextjsImports />
       <HowItWasBuilt />
       <CommandsReference />
     </>

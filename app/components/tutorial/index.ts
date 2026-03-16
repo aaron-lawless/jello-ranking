@@ -2,6 +2,7 @@ export { CommandsReference } from "./CommandsReference";
 export { Features } from "./Features";
 export { HowItWasBuilt } from "./HowItWasBuilt";
 export { NextjsFeatures } from "./NextjsFeatures";
+export { NextjsImports } from "./NextjsImports";
 export { ReactFeatures } from "./ReactFeatures";
 export { Stats } from "./Stats";
 export { TechStack } from "./TechStack";
