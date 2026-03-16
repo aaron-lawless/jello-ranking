@@ -124,7 +124,7 @@ const steps = [
   },
   {
     step: 29,
-    title: "Prisma Optimize & Query Insights",
+    title: "Prisma Query Insights",
     slug: "prisma-optimize-query-insights",
   },
 ];
@@ -396,12 +396,12 @@ export default async function Home() {
           </li>
           <li>
             <a
-              href="https://optimize.prisma.io"
+              href="https://www.prisma.io/docs/query-insights"
               target="_blank"
               rel="noopener noreferrer"
               className="text-teal-600 hover:underline"
             >
-              Prisma Optimize
+              Query Insights
             </a>
           </li>
           <li>
