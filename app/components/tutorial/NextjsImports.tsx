@@ -105,39 +105,4 @@ const imports = [
     from: "next/server",
     files: ["api/auth/register/route.ts", "api/posts/route.ts"],
   },
-  {
-    name: "NextAuth",
-    from: "next-auth",
-    files: ["auth.ts", "proxy.ts"],
-  },
-  {
-    name: "NextAuthConfig",
-    from: "next-auth",
-    files: ["auth.config.ts"],
-  },
-  {
-    name: "Credentials",
-    from: "next-auth/providers/credentials",
-    files: ["auth.ts"],
-  },
-  {
-    name: "signIn",
-    from: "next-auth/react",
-    files: ["login/page.tsx", "register/page.tsx"],
-  },
-  {
-    name: "signOut",
-    from: "next-auth/react",
-    files: ["Header.tsx"],
-  },
-  {
-    name: "useSession",
-    from: "next-auth/react",
-    files: ["Header.tsx"],
-  },
-  {
-    name: "SessionProvider",
-    from: "next-auth/react",
-    files: ["providers.tsx"],
-  },
 ];
