@@ -6,7 +6,7 @@ A fullstack blog application built with **Next.js 16**, **React 19**, **Prisma O
 
 **Live Deployed App** [fullstack-nextjs-react-prisma-postg](https://fullstack-nextjs-react-prisma-postg.vercel.app/)
 
-## Tutorial Steps: 30-Part Series
+## Tutorial Steps: 31-Part Series
 
 ## Technologies
 
@@ -83,6 +83,7 @@ This project was built step-by-step following the [Next.js 16 Tutorial Series](h
 | 28   | Input Validation with Zod                    | [Read](https://hpweb.dev/learning/nextjs/zod-validation)                                    | [`step28`](https://github.com/HPWebdeveloper/Fullstack-Nextjs-React-Prisma-Postgres/tree/step28) |
 | 29   | Image Optimization                           | [Read](https://hpweb.dev/learning/nextjs/image-optimization-next-image)                     | [`step29`](https://github.com/HPWebdeveloper/Fullstack-Nextjs-React-Prisma-Postgres/tree/step29) |
 | 30   | Profiling Queries with Prisma Query Insights | [Read](https://hpweb.dev/learning/nextjs/prisma-optimize-query-insights)                    | —                                                                                                |
+| 31   | Next.js 16 File Conventions                  | [Read](https://hpweb.dev/learning/nextjs/nextjs-file-conventions-reference)                 | —                                                                                                |
 
 ## Commands Reference
 

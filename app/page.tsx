@@ -60,7 +60,7 @@ export default async function Home() {
           rel="noopener noreferrer"
           className="font-semibold text-teal-600 underline hover:text-teal-800"
         >
-          Follow the 30-step tutorial series
+          Follow the 31-step tutorial series
         </a>
       </p>
 

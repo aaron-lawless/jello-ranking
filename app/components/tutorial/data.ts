@@ -129,6 +129,11 @@ export const steps = [
     title: "Profiling Queries with Prisma Query Insights",
     slug: "prisma-optimize-query-insights",
   },
+  {
+    step: 31,
+    title: "Next.js 16 File Conventions",
+    slug: "nextjs-file-conventions-reference",
+  },
 ];
 
 export const commands = [

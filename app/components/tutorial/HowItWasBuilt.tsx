@@ -14,7 +14,7 @@ export function HowItWasBuilt() {
           rel="noopener noreferrer"
           className="text-teal-600 hover:underline"
         >
-          29-step tutorial series
+          31-step tutorial series
         </a>
         . Each step builds on the previous one — from an empty Next.js project
         to a fully deployed CRUD application with authentication.
@@ -56,7 +56,7 @@ export function HowItWasBuilt() {
                   >
                     Tutorial
                   </a>
-                  {s.step !== 9 && s.step !== 30 && (
+                  {s.step !== 9 && s.step !== 30 && s.step !== 31 && (
                     <a
                       href={`${REPO_URL}/tree/step${s.step}`}
                       target="_blank"
