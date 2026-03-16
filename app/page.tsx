@@ -114,16 +114,21 @@ const steps = [
   },
   {
     step: 27,
-    title: "Image Optimization",
-    slug: "image-optimization-next-image",
-  },
-  {
-    step: 28,
     title: "useActionState for Forms",
     slug: "useactionstate-form-handling",
   },
   {
+    step: 28,
+    title: "Validation with Zod",
+    slug: "zod-validation",
+  },
+  {
     step: 29,
+    title: "Image Optimization",
+    slug: "image-optimization-next-image",
+  },
+  {
+    step: 30,
     title: "Prisma Query Insights",
     slug: "prisma-optimize-query-insights",
   },
@@ -251,7 +256,7 @@ export default async function Home() {
           rel="noopener noreferrer"
           className="font-semibold text-teal-600 underline hover:text-teal-800"
         >
-          Follow the 29-step tutorial series
+          Follow the 30-step tutorial series
         </a>
       </p>
 

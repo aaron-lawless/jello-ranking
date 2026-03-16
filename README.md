@@ -6,6 +6,8 @@ A fullstack blog application built with **Next.js 16**, **React 19**, **Prisma O
 
 **Live Deployed App** [fullstack-nextjs-react-prisma-postg](https://fullstack-nextjs-react-prisma-postg.vercel.app/)
 
+## Tutorial Steps: 30-Part Series
+
 ## Technologies
 
 | Category           | Stack                                                       |
@@ -77,9 +79,10 @@ This project was built step-by-step following the [Next.js 16 Tutorial Series](h
 | 24   | Loading UI & Skeletons          | [Read](https://hpweb.dev/learning/nextjs/loading-ui-skeletons)                              | [`step24`](https://github.com/HPWebdeveloper/Fullstack-Nextjs-React-Prisma-Postgres/tree/step24) |
 | 25   | Dynamic Metadata & SEO          | [Read](https://hpweb.dev/learning/nextjs/dynamic-metadata-seo)                              | [`step25`](https://github.com/HPWebdeveloper/Fullstack-Nextjs-React-Prisma-Postgres/tree/step25) |
 | 26   | Search & Filtering              | [Read](https://hpweb.dev/learning/nextjs/search-filtering-searchparams)                     | [`step26`](https://github.com/HPWebdeveloper/Fullstack-Nextjs-React-Prisma-Postgres/tree/step26) |
-| 27   | Image Optimization              | [Read](https://hpweb.dev/learning/nextjs/image-optimization-next-image)                     | [`step27`](https://github.com/HPWebdeveloper/Fullstack-Nextjs-React-Prisma-Postgres/tree/step27) |
-| 28   | useActionState for Forms        | [Read](https://hpweb.dev/learning/nextjs/useactionstate-form-handling)                      | [`step28`](https://github.com/HPWebdeveloper/Fullstack-Nextjs-React-Prisma-Postgres/tree/step28) |
-| 29   | Prisma Query Insights           | [Read](https://hpweb.dev/learning/nextjs/prisma-optimize-query-insights)                    | —                                                                                                |
+| 27   | useActionState for Forms        | [Read](https://hpweb.dev/learning/nextjs/useactionstate-form-handling)                      | [`step27`](https://github.com/HPWebdeveloper/Fullstack-Nextjs-React-Prisma-Postgres/tree/step27) |
+| 28   | Validation with Zod             | [Read](https://hpweb.dev/learning/nextjs/zod-validation)                                    | [`step28`](https://github.com/HPWebdeveloper/Fullstack-Nextjs-React-Prisma-Postgres/tree/step28) |
+| 29   | Image Optimization              | [Read](https://hpweb.dev/learning/nextjs/image-optimization-next-image)                     | [`step29`](https://github.com/HPWebdeveloper/Fullstack-Nextjs-React-Prisma-Postgres/tree/step29) |
+| 30   | Prisma Query Insights           | [Read](https://hpweb.dev/learning/nextjs/prisma-optimize-query-insights)                    | —                                                                                                |
 
 ## Commands Reference
 

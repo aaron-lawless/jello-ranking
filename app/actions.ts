@@ -37,6 +37,7 @@ export async function createPost(formData: FormData) {
 
   redirect(`/posts/${post.id}`);
 }
+
 export async function deletePost(postId: number) {
   const session = await auth();
 
@@ -99,4 +100,45 @@ export async function updatePost(postId: number, formData: FormData) {
   });
 
   redirect(`/posts/${postId}`);
+}
+
+export async function createPostWithState(
+  prevState: { error: string } | null,
+  formData: FormData,
+) {
+  const session = await auth();
+
+  if (!session?.user?.email) {
+    return { error: "You must be signed in to create a post" };
+  }
+
+  const title = formData.get("title") as string;
+  const content = formData.get("content") as string;
+
+  if (!title?.trim()) {
+    return { error: "Title is required" };
+  }
+
+  if (!content?.trim()) {
+    return { error: "Content is required" };
+  }
+
+  const user = await prisma.user.findUnique({
+    where: { email: session.user.email },
+  });
+
+  if (!user) {
+    return { error: "User not found" };
+  }
+
+  let post;
+  try {
+    post = await prisma.post.create({
+      data: { title: title.trim(), content: content.trim(), authorId: user.id },
+    });
+  } catch {
+    return { error: "Failed to create post. Please try again." };
+  }
+
+  redirect(`/posts/${post.id}`);
 }
