@@ -156,6 +156,11 @@ const commands = [
     steps: [4],
   },
   {
+    command: "npx prisma init --db",
+    purpose: "Initialize Prisma and create a Prisma Postgres database",
+    steps: [4],
+  },
+  {
     command: "npx prisma generate",
     purpose: "Generate the Prisma Client",
     steps: [4, 6],
