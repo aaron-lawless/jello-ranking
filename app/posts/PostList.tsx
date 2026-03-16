@@ -5,30 +5,48 @@ const POSTS_PER_PAGE = 5;
 
 type Props = {
   page: number;
+  query: string;
 };
 
-export default async function PostList({ page }: Props) {
+export default async function PostList({ page, query }: Props) {
   const skip = (page - 1) * POSTS_PER_PAGE;
 
-  // Uncomment the line below to test the error boundary in Step 23
-  //   throw new Error("Test error boundary");
+  const where = query
+    ? {
+        title: {
+          contains: query,
+          mode: "insensitive" as const,
+        },
+      }
+    : {};
 
   const [posts, total] = await Promise.all([
     prisma.post.findMany({
+      where,
       include: { author: true },
       orderBy: { createdAt: "desc" },
       take: POSTS_PER_PAGE,
       skip,
     }),
-    prisma.post.count(),
+    prisma.post.count({ where }),
   ]);
 
   const totalPages = Math.ceil(total / POSTS_PER_PAGE);
 
+  if (posts.length === 0) {
+    return (
+      <p className="text-gray-500">
+        {query ? `No posts found for "${query}".` : "No posts yet."}
+      </p>
+    );
+  }
+
   return (
     <>
       <p className="mb-8 text-gray-600">
-        {total} posts &middot; Page {page} of {totalPages}
+        {query && <span>Results for &ldquo;{query}&rdquo; &middot; </span>}
+        {total} {total === 1 ? "post" : "posts"} &middot; Page {page} of{" "}
+        {totalPages}
       </p>
 
       <div className="space-y-4">
@@ -51,7 +69,7 @@ export default async function PostList({ page }: Props) {
       <div className="flex items-center gap-4 mt-8">
         {page > 1 ? (
           <Link
-            href={`/posts?page=${page - 1}`}
+            href={`/posts?${new URLSearchParams({ ...(query && { q: query }), page: String(page - 1) })}`}
             className="px-4 py-2 text-sm font-medium text-white bg-teal-600 rounded hover:bg-teal-700"
           >
             &larr; Previous
@@ -66,7 +84,7 @@ export default async function PostList({ page }: Props) {
 
         {page < totalPages ? (
           <Link
-            href={`/posts?page=${page + 1}`}
+            href={`/posts?${new URLSearchParams({ ...(query && { q: query }), page: String(page + 1) })}`}
             className="px-4 py-2 text-sm font-medium text-white bg-teal-600 rounded hover:bg-teal-700"
           >
             Next &rarr;
