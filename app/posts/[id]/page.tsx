@@ -15,12 +15,27 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { id } = await params;
   const post = await prisma.post.findUnique({
     where: { id: Number(id) },
+    include: { author: true },
   });
 
+  if (!post) {
+    return { title: "Post Not Found" };
+  }
+
+  const description = post.content
+    ? post.content.slice(0, 160)
+    : "Read this post on NextJs-FullStack-App-Blog-APP";
+
   return {
-    title: post
-      ? `${post.title} — NextJs-FullStack-App-Blog-APP`
-      : "Post Not Found",
+    title: post.title,
+    description,
+    openGraph: {
+      title: post.title,
+      description,
+      type: "article",
+      authors: post.author?.name ? [post.author.name] : undefined,
+      publishedTime: post.createdAt.toISOString(),
+    },
   };
 }
 

@@ -17,7 +17,10 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "NextJs-FullStack-App-Blog-APP",
+  title: {
+    default: "NextJs-FullStack-App-Blog-APP",
+    template: "%s — NextJs-FullStack-App-Blog-APP",
+  },
   description: "A full-stack blog built with Next.js, Prisma, and NextAuth.js",
 };
 
@@ -29,11 +32,7 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body
-        className={clsx(
-          geistSans.variable,
-          geistMono.variable,
-          "antialiased"
-        )}
+        className={clsx(geistSans.variable, geistMono.variable, "antialiased")}
       >
         <Providers>
           <div className="flex flex-col min-h-screen bg-gray-50">

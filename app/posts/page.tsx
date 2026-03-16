@@ -1,8 +1,15 @@
+import { Metadata } from "next";
 import { Suspense } from "react";
 import PostList from "./PostList";
 
 type Props = {
   searchParams: Promise<{ page?: string }>;
+};
+
+export const metadata: Metadata = {
+  title: "All Posts",
+  description:
+    "Browse all blog posts. A fullstack blog built with Next.js, Prisma, and PostgreSQL.",
 };
 
 export default async function PostsPage({ searchParams }: Props) {
