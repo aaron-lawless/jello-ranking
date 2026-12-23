@@ -57,7 +57,7 @@ export default function RegisterPage() {
           Create Account
         </h2>
         <p className="mb-6 text-center text-gray-500">
-          Join NextJs-FullStack-App-Blog-APP and start writing
+          Join Jello Rankings and start rating
         </p>
 
         <form onSubmit={handleSubmit} className="space-y-4">
@@ -79,6 +79,7 @@ export default function RegisterPage() {
               type="text"
               value={name}
               onChange={(e) => setName(e.target.value)}
+              required
               className="w-full px-3 py-2 border border-gray-300 rounded focus:outline-none focus:ring-2 focus:ring-teal-500"
               placeholder="Your name"
             />

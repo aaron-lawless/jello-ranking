@@ -2,155 +2,57 @@
 
 import { auth } from "@/auth";
 import prisma from "@/lib/prisma";
-import { createPostSchema, updatePostSchema } from "@/lib/validations";
 import { redirect } from "next/navigation";
+import { revalidatePath } from "next/cache";
 
-export async function createPost(formData: FormData) {
+export async function createJello(formData: FormData) {
   const session = await auth();
+  if (!session?.user?.id) throw new Error("Sign in required");
 
-  if (!session?.user?.email) {
-    throw new Error("You must be signed in to create a post");
+  const name = String(formData.get("name") || "").trim();
+  const date = String(formData.get("date") || "");
+  const descriptionValue = String(formData.get("description") || "").trim();
+  const description = descriptionValue || null;
+  const jelloMakerValue = String(formData.get("jello_maker") || "").trim();
+  const jello_maker = jelloMakerValue || null;
+  const photo = formData.get("photo");
+
+  if (!name || !date || !(photo instanceof File)) {
+    throw new Error("Name, date and photo are required");
+  }
+  if (photo.size === 0 || photo.size > 2 * 1024 * 1024) throw new Error("Photo must be between 1 byte and 2 MB");
+  if (!["image/jpeg", "image/png", "image/webp"].includes(photo.type)) {
+    throw new Error("Photo must be JPEG, PNG or WebP");
   }
 
-  const title = formData.get("title") as string;
-  const content = formData.get("content") as string;
-
-  if (!title || !content) {
-    throw new Error("Title and content are required");
-  }
-
-  // Find the user by email to get their ID
-  const user = await prisma.user.findUnique({
-    where: { email: session.user.email },
-  });
-
-  if (!user) {
-    throw new Error("User not found");
-  }
-
-  const post = await prisma.post.create({
+  const jello = await prisma.jello.create({
     data: {
-      title,
-      content,
-      authorId: user.id,
+      name,
+      date: new Date(`${date}T00:00:00Z`),
+      description,
+      jello_maker,
+      photo: Buffer.from(await photo.arrayBuffer()),
+      photoType: photo.type,
+      uploadedBy: session.user.id,
     },
   });
 
-  redirect(`/posts/${post.id}`);
+  revalidatePath("/");
+  redirect(`/jello/${jello.id}`);
 }
 
-export async function deletePost(postId: number) {
+export async function submitRanking(jelloId: string, score: number, comment = "") {
   const session = await auth();
+  if (!session?.user?.id) throw new Error("Sign in required");
+  if (!Number.isFinite(score) || score < 1 || score > 5) throw new Error("Score must be from 1 to 5");
+  const cleanComment = comment.trim() || null;
 
-  if (!session?.user?.email) {
-    throw new Error("You must be signed in to delete a post");
-  }
-
-  // Find the post and verify ownership
-  const post = await prisma.post.findUnique({
-    where: { id: postId },
-    include: { author: true },
+  await prisma.ranking.upsert({
+    where: { userId_jelloId: { userId: session.user.id, jelloId } },
+    update: { score, comment: cleanComment },
+    create: { userId: session.user.id, jelloId, score, comment: cleanComment },
   });
 
-  if (!post) {
-    throw new Error("Post not found");
-  }
-
-  if (post.author?.email !== session.user.email) {
-    throw new Error("You can only delete your own posts");
-  }
-
-  await prisma.post.delete({
-    where: { id: postId },
-  });
-
-  redirect("/posts");
-}
-
-export async function updatePost(postId: number, formData: FormData) {
-  const session = await auth();
-
-  if (!session?.user?.email) {
-    throw new Error("You must be signed in to edit a post");
-  }
-
-  const post = await prisma.post.findUnique({
-    where: { id: postId },
-    include: { author: true },
-  });
-
-  if (!post) {
-    throw new Error("Post not found");
-  }
-
-  if (post.author?.email !== session.user.email) {
-    throw new Error("You can only edit your own posts");
-  }
-
-  const result = updatePostSchema.safeParse({
-    title: formData.get("title"),
-    content: formData.get("content"),
-  });
-
-  if (!result.success) {
-    const firstError = Object.values(
-      result.error.flatten().fieldErrors,
-    )[0]?.[0];
-    throw new Error(firstError || "Invalid input");
-  }
-
-  const { title, content } = result.data;
-
-  await prisma.post.update({
-    where: { id: postId },
-    data: { title, content },
-  });
-
-  redirect(`/posts/${postId}`);
-}
-
-export async function createPostWithState(
-  prevState: { error?: string; fieldErrors?: Record<string, string[]> } | null,
-  formData: FormData,
-) {
-  const session = await auth();
-
-  if (!session?.user?.email) {
-    return { error: "You must be signed in to create a post" };
-  }
-
-  const result = createPostSchema.safeParse({
-    title: formData.get("title"),
-    content: formData.get("content"),
-  });
-
-  if (!result.success) {
-    return {
-      fieldErrors: result.error.flatten().fieldErrors as Record<
-        string,
-        string[]
-      >,
-    };
-  }
-
-  const { title, content } = result.data;
-
-  const user = await prisma.user.findUnique({
-    where: { email: session.user.email },
-  });
-
-  if (!user) {
-    return { error: "User not found" };
-  }
-
-  let post;
-  try {
-    post = await prisma.post.create({
-      data: { title, content, authorId: user.id },
-    });
-  } catch {
-    return { error: "Failed to create post. Please try again." };
-  }
-
-  redirect(`/posts/${post.id}`);
+  revalidatePath("/");
+  revalidatePath(`/jello/${jelloId}`);
 }
