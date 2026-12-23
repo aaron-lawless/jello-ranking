@@ -1,106 +1,126 @@
-import { auth } from "@/auth";
-import prisma from "@/lib/prisma";
-import Link from "next/link";
-import {
-  CommandsReference,
-  Features,
-  HowItWasBuilt,
-  NextjsFeatures,
-  NextjsImports,
-  ReactFeatures,
-  Stats,
-  TechStack,
-  Tools,
-} from "./components/tutorial";
-import { TUTORIAL_URL } from "./components/tutorial/data";
+import { Box, Button, Grid, Heading, Link, Text, VStack } from "@chakra-ui/react";
 
-export const metadata = {
-  title:
-    "NextJs-FullStack-App-Blog — Fullstack Next.js 16 CRUD App with React 19, Prisma & Postgres",
-  description:
-    "A fullstack blog application built with Next.js 16, React 19, Prisma ORM, PostgreSQL, NextAuth.js, Server Actions, and TypeScript. Register, sign in, create, update, and delete posts.",
-};
+function CalendarIcon() {
+  return (
+    <svg width="44" height="44" viewBox="0 0 44 44" fill="none" aria-hidden="true">
+      <rect x="6" y="9" width="32" height="29" rx="3" fill="#d72828" />
+      <path d="M13 5v8M31 5v8" stroke="#d72828" strokeWidth="4" strokeLinecap="round" />
+      <path d="m13 25 6 6 12-12" stroke="white" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" />
+    </svg>
+  );
+}
 
-export default async function Home() {
-  const session = await auth();
-  const postCount = await prisma.post.count();
-  const userCount = await prisma.user.count();
+function JelloIcon() {
+  return (
+    <svg width="44" height="44" viewBox="0 0 44 44" fill="none" aria-hidden="true">
+      <path d="M8 24c0-8 6-14 14-14s14 6 14 14v9H8v-9Z" fill="#d72828" />
+      <circle cx="16" cy="20" r="2" fill="white" />
+      <circle cx="25" cy="16" r="2" fill="white" />
+      <circle cx="29" cy="24" r="2" fill="white" />
+      <circle cx="18" cy="28" r="2" fill="white" />
+    </svg>
+  );
+}
 
+export default function Home() {
   return (
     <>
-      {/* Author */}
-      <p className="mb-4 text-sm font-bold text-gray-700">
-        Created by{" "}
-        <a
-          href="https://hpweb.dev/about"
-          target="_blank"
-          rel="noopener noreferrer"
-          className="text-teal-600 underline hover:text-teal-800"
+      <Box
+        as="section"
+        minH="calc(80vh - 60px)"
+        bg="#d72828"
+        color="white"
+        display="flex"
+        alignItems="center"
+        justifyContent="center"
+        textAlign="center"
+        px={6}
+      >
+        <VStack gap={6} mt="-8">
+          <Text fontWeight="700" fontSize={{ base: "md", md: "xl" }}>
+            This is Jello Rankings
+          </Text>
+          <Heading as="h1" size={{ base: "2xl", md: "4xl" }}>
+            We&apos;re on the search for the perfect Jello
+          </Heading>
+          <Button
+            asChild
+            size="lg"
+            bg="#8f171f"
+            color="white"
+            borderRadius="sm"
+            px={8}
+            _hover={{ bg: "#711219" }}
+          >
+            <Link href="/ratings" _hover={{ textDecoration: "none" }}>
+              View the Ratings
+            </Link>
+          </Button>
+        </VStack>
+      </Box>
+
+      <Box as="section" bg="#fff" color="#111" py={{ base: 14, md: 24 }}>
+        <Grid
+          templateColumns={{ base: "1fr", lg: "1fr 1fr" }}
+          gap={{ base: 12, lg: 16 }}
+          alignItems="center"
+          maxW="1160px"
+          mx="auto"
+          px={{ base: 6, md: 10 }}
         >
-          Hamed Panjeh
-        </a>
-      </p>
+          <Box>
+            <Heading as="h2" size={{ base: "xl", md: "3xl" }} mb={5}>
+              We won&apos;t stop until we find it
+            </Heading>
+            <Text color="#687386" fontSize={{ base: "md", md: "xl" }} lineHeight="1.7" mb={9}>
+              A while ago we set out on a mission to find the perfect Jello.
+              Along the way we&apos;ve discovered many great ones but we&apos;re still searching for the perfect one.
+            </Text>
 
-      {/* Hero */}
-      <h1 className="mb-2 text-4xl font-bold text-gray-900">
-        {session
-          ? `Welcome back, ${session.user?.name || session.user?.email}!`
-          : "Welcome to NextJs-FullStack-App-Blog-APP"}
-      </h1>
-      <p className="mb-4 text-lg text-gray-600">
-        A fullstack blog application built with Next.js 16, React 19, Prisma
-        ORM, PostgreSQL, and NextAuth.js — with TypeScript, Tailwind CSS, Server
-        Actions, and JWT authentication.
-      </p>
-      <p className="inline-block px-4 py-2 mb-4 text-sm text-teal-800 border border-teal-200 rounded-md bg-teal-50">
-        Want to build this app from scratch?{" "}
-        <a
-          href={TUTORIAL_URL}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="font-semibold text-teal-600 underline hover:text-teal-800"
-        >
-          Follow the 31-step tutorial series
-        </a>
-      </p>
+            <Grid templateColumns="54px 1fr" gap={5} mb={6}>
+              <CalendarIcon />
+              <Box>
+                <Heading as="h3" size="sm" mb={2}>
+                  Every gathering we rank a Jello
+                </Heading>
+                <Text color="#687386">
+                  We all sit down around a table to officially rate a Jello.
+                </Text>
+              </Box>
+            </Grid>
 
-      {/* Quick actions */}
-      {session ? (
-        <p className="mb-8 text-sm text-gray-500">
-          You are signed in as <strong>{session.user?.email}</strong>. You can{" "}
-          <Link href="/posts/new" className="text-teal-600 hover:underline">
-            create a new post
-          </Link>{" "}
-          or{" "}
-          <Link href="/posts" className="text-teal-600 hover:underline">
-            browse all posts
-          </Link>
-          .
-        </p>
-      ) : (
-        <p className="mb-8 text-sm text-gray-500">
-          <Link href="/register" className="text-teal-600 hover:underline">
-            Create an account
-          </Link>{" "}
-          or{" "}
-          <Link href="/login" className="text-teal-600 hover:underline">
-            sign in
-          </Link>{" "}
-          to create and manage blog posts and do experiment with a NextJs
-          fullstack app!
-        </p>
-      )}
+            <Grid templateColumns="54px 1fr" gap={5} mb={8}>
+              <JelloIcon />
+              <Box>
+                <Heading as="h3" size="sm" mb={2}>
+                  Every Jello is a contender
+                </Heading>
+                <Text color="#687386">
+                  Every maker that puts their best Jello forward.
+                </Text>
+              </Box>
+            </Grid>
 
-      <Stats postCount={postCount} userCount={userCount} />
-      <Features />
+            <Link href="/ratings" color="#d72828" fontWeight="700" _hover={{ textDecoration: "underline" }}>
+              Help us pick our next Jello →
+            </Link>
+          </Box>
 
-      <TechStack />
-      <Tools />
-      <NextjsFeatures />
-      <ReactFeatures />
-      <NextjsImports />
-      <HowItWasBuilt />
-      <CommandsReference />
+          <Box
+            bg="#dfe4ea"
+            borderRadius="20px"
+            minH={{ base: "280px", md: "440px" }}
+            display="flex"
+            alignItems="center"
+            justifyContent="center"
+            color="#687386"
+            textAlign="center"
+            px={6}
+          >
+            <Text>Image placeholder — add the Jello Thursday photo here</Text>
+          </Box>
+        </Grid>
+      </Box>
     </>
   );
 }

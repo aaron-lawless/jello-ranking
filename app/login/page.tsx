@@ -41,7 +41,7 @@ export default function LoginPage() {
           Sign In
         </h2>
         <p className="mb-6 text-center text-gray-500">
-          Sign in to your NextJs-FullStack-App-Blog-APP account
+          Sign in to your Jello Rankings account
         </p>
 
         <form onSubmit={handleSubmit} className="space-y-4">

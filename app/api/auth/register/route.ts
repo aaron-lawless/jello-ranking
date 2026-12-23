@@ -6,9 +6,16 @@ export async function POST(request: Request) {
   try {
     const body = await request.json();
 
-    if (!body.email || !body.password) {
+    if (!body.email || !body.password || !body.name) {
       return NextResponse.json(
-        { error: "Email and password are required" },
+        { error: "Name, email and password are required" },
+        { status: 400 },
+      );
+    }
+
+    if (body.password.length < 6) {
+      return NextResponse.json(
+        { error: "Password must be at least 6 characters" },
         { status: 400 },
       );
     }
@@ -32,8 +39,8 @@ export async function POST(request: Request) {
     const user = await prisma.user.create({
       data: {
         email: body.email,
-        name: body.name || null,
-        password: hashedPassword,
+        name: body.name.trim(),
+        passwordHash: hashedPassword,
       },
     });
 
