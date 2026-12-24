@@ -1,4 +1,5 @@
 import { Box, Button, Grid, Heading, Link, Text, VStack } from "@chakra-ui/react";
+import Image from "next/image";
 
 function CalendarIcon() {
   return (
@@ -107,17 +108,18 @@ export default function Home() {
           </Box>
 
           <Box
-            bg="#dfe4ea"
             borderRadius="20px"
+            overflow="hidden"
             minH={{ base: "280px", md: "440px" }}
-            display="flex"
-            alignItems="center"
-            justifyContent="center"
-            color="#687386"
-            textAlign="center"
-            px={6}
+            position="relative"
           >
-            <Text>Image placeholder — add the Jello Thursday photo here</Text>
+            <Image
+              src="/jello-thursday-group.jpg"
+              alt="The Jello Rankings group gathered around a table for a tasting"
+              fill
+              sizes="(max-width: 1024px) 100vw, 50vw"
+              style={{ objectFit: "cover" }}
+            />
           </Box>
         </Grid>
       </Box>
